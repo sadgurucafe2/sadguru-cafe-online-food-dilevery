@@ -564,6 +564,55 @@
       .cat-icon { width: 80px; height: 80px; }
       .category-nav a { flex: 0 0 95px; font-size: 0.8rem; }
     }
+    /* Zomato-style Quantity Stepper */
+    .qty-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      margin-top: 4px;
+    }
+    .qty-tag {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--maroon);
+      line-height: 1;
+    }
+    .qty-control {
+      display: inline-flex;
+      align-items: center;
+      background: #fff5f5;
+      border: 1.5px solid var(--maroon);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .qty-control .qty-step-btn {
+      background: var(--maroon);
+      color: #fff;
+      border: none;
+      width: 24px;
+      height: 24px;
+      margin: 0;
+      padding: 0;
+      border-radius: 0;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qty-control .qty-step-btn:hover {
+      background: var(--maroon-dark);
+    }
+    .qty-control .qty-count {
+      min-width: 24px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--maroon);
+      padding: 0 4px;
+    }
   </style>
 </head>
 <body>
@@ -1340,7 +1389,7 @@ function trackOrder(id) {
       renderModalItems();
     }
 
-    function updateCartUI() {
+   function updateCartUI() {
       let totalItems = 0, totalPrice = 0;
       cart.forEach(item => {
         totalItems += item.qty;
@@ -1350,7 +1399,86 @@ function trackOrder(id) {
       if (cartInfo) {
         cartInfo.innerText = `🛒 Cart: ${totalItems} items | ₹${totalPrice} (Click to view)`;
       }
+      syncMenuQtyControls();
       recalculateCheckoutTotals();
+    }
+
+    function updateItemQtyByName(name, delta) {
+      const idx = cart.findIndex(item => item.name === name);
+      if (idx !== -1) {
+        cart[idx].qty += delta;
+        if (cart[idx].qty <= 0) cart.splice(idx, 1);
+        updateCartUI();
+        renderModalItems();
+      }
+    }
+
+    function syncMenuQtyControls() {
+      const buttons = document.querySelectorAll('button[onclick^="addToCart("], button[data-item-name]');
+      buttons.forEach(btn => {
+        if (!btn.dataset.itemName) {
+          const match = (btn.getAttribute('onclick') || '').match(/addToCart\('([^']+)',\s*(\d+)\)/);
+          if (!match) return;
+          btn.dataset.itemName = match[1];
+          btn.dataset.origLabel = btn.innerText.trim();
+        }
+
+        const itemName = btn.dataset.itemName;
+        const origLabel = btn.dataset.origLabel;
+        const cartItem = cart.find(i => i.name === itemName);
+        const qty = cartItem ? cartItem.qty : 0;
+
+        let ctrl = btn.nextElementSibling;
+        const hasCtrl = ctrl && ctrl.classList.contains('qty-wrap') && ctrl.dataset.forItem === itemName;
+
+        if (qty > 0) {
+          btn.style.display = 'none';
+          if (!hasCtrl) {
+            ctrl = document.createElement('div');
+            ctrl.className = 'qty-wrap';
+            ctrl.dataset.forItem = itemName;
+
+            if (origLabel !== 'Add') {
+              const tag = document.createElement('span');
+              tag.className = 'qty-tag';
+              tag.innerText = origLabel;
+              ctrl.appendChild(tag);
+            }
+
+            const box = document.createElement('div');
+            box.className = 'qty-control';
+
+            const minusBtn = document.createElement('button');
+            minusBtn.type = 'button';
+            minusBtn.className = 'qty-step-btn';
+            minusBtn.innerText = '−';
+            minusBtn.onclick = () => updateItemQtyByName(itemName, -1);
+
+            const countSpan = document.createElement('span');
+            countSpan.className = 'qty-count';
+            countSpan.innerText = qty;
+
+            const plusBtn = document.createElement('button');
+            plusBtn.type = 'button';
+            plusBtn.className = 'qty-step-btn';
+            plusBtn.innerText = '+';
+            plusBtn.onclick = () => updateItemQtyByName(itemName, 1);
+
+            box.appendChild(minusBtn);
+            box.appendChild(countSpan);
+            box.appendChild(plusBtn);
+            ctrl.appendChild(box);
+
+            btn.insertAdjacentElement('afterend', ctrl);
+          } else {
+            const countEl = ctrl.querySelector('.qty-count');
+            if (countEl) countEl.innerText = qty;
+          }
+        } else {
+          btn.style.display = '';
+          if (hasCtrl) ctrl.remove();
+        }
+      });
     }
 
     function toggleCartModal(show) {
