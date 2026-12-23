@@ -3,7 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#5a1212" />
   <title>Sadguru Cafe - Online Menu & Delivery</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <style>
     :root {
@@ -20,7 +25,7 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      font-family: 'Segoe UI', 'Noto Sans Devanagari', Tahoma, Geneva, Verdana, sans-serif;
     }
     html { scroll-behavior: smooth; }
     body {
@@ -564,6 +569,7 @@
       .cat-icon { width: 80px; height: 80px; }
       .category-nav a { flex: 0 0 95px; font-size: 0.8rem; }
     }
+
     /* Zomato-style Quantity Stepper */
     .qty-wrap {
       display: inline-flex;
@@ -602,9 +608,7 @@
       align-items: center;
       justify-content: center;
     }
-    .qty-control .qty-step-btn:hover {
-      background: var(--maroon-dark);
-    }
+    .qty-control .qty-step-btn:hover { background: var(--maroon-dark); }
     .qty-control .qty-count {
       min-width: 24px;
       text-align: center;
@@ -654,7 +658,7 @@
       <div class="search-divider"></div>
       <div class="dish-search-box">
         <svg class="search-glass-icon" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
-        <input type="text" id="search-input" class="search-input" placeholder="Search for pavbhaji, misalpav, vadapav..." onkeyup="filterMenu()" />
+        <input type="text" id="search-input" class="search-input" placeholder="Search for pavbhaji, misalpav, vadapav..." oninput="filterMenu()" />
       </div>
     </div>
   </div>
@@ -663,24 +667,24 @@
   <div class="category-wrapper">
     <button type="button" class="scroll-btn left" onclick="scrollCategory(-250)">❮</button>
     <nav class="category-nav" id="cat-nav">
-      <a href="#starter"><img src="navigation bar/starter.jpg" class="cat-icon" onerror="this.src='logo.png'">Starter</a>
-      <a href="#snacks"><img src="navigation bar/vadapav.jpg" class="cat-icon" onerror="this.src='logo.png'">Snacks</a>
-      <a href="#soup"><img src="navigation bar/soup1.jpg" class="cat-icon" onerror="this.src='logo.png'">Soup</a>
-      <a href="#fasting"><img src="navigation bar/shabuvada.jpg" class="cat-icon" onerror="this.src='logo.png'">Fasting</a>
-      <a href="#manchurian"><img src="navigation bar/manchuriandry.jpg" class="cat-icon" onerror="this.src='logo.png'">Manchurian</a>
-      <a href="#pavbhaji"><img src="navigation bar/pavbhaji.jpg" class="cat-icon" onerror="this.src='logo.png'">Pavbhaji</a>
-      <a href="#misal-pav"><img src="navigation bar/misalpav.jpg" class="cat-icon" onerror="this.src='logo.png'">Misal Pav</a>
-      <a href="#fries"><img src="navigation bar/fries1.jpg" class="cat-icon" onerror="this.src='logo.png'">Fries</a>
-      <a href="#burger"><img src="navigation bar/burger1.jpg" class="cat-icon" onerror="this.src='logo.png'">Burger</a>
-      <a href="#sandwich"><img src="navigation bar/sandwich1.jpg" class="cat-icon" onerror="this.src='logo.png'">Sandwich</a>
-      <a href="#toast"><img src="navigation bar/toast1.jpg" class="cat-icon" onerror="this.src='logo.png'">Toast</a>
-      <a href="#rice"><img src="navigation bar/rice1.jpg" class="cat-icon" onerror="this.src='logo.png'">Rice</a>
-      <a href="#noodles"><img src="navigation bar/noodle1.jpg" class="cat-icon" onerror="this.src='logo.png'">Noodles</a>
-      <a href="#momos"><img src="navigation bar/momo1.jpg" class="cat-icon" onerror="this.src='logo.png'">Momos</a>
-      <a href="#pizza"><img src="navigation bar/pizza1.jpg" class="cat-icon" onerror="this.src='logo.png'">Pizza</a>
-      <a href="#cold-beverage"><img src="navigation bar/cold1.jpg" class="cat-icon" onerror="this.src='logo.png'">Cold Beverage</a>
-      <a href="#mastani"><img src="navigation bar/mastani1.jpg" class="cat-icon" onerror="this.src='logo.png'">Mastani</a>
-      <a href="#milkshake"><img src="navigation bar/shake1.jpg" class="cat-icon" onerror="this.src='logo.png'">Milkshake</a>
+      <a href="#starter"><img src="navigation bar/starter.jpg" class="cat-icon" alt="Starter" onerror="this.src='logo.png'">Starter</a>
+      <a href="#snacks"><img src="navigation bar/vadapav.jpg" class="cat-icon" alt="Snacks" onerror="this.src='logo.png'">Snacks</a>
+      <a href="#soup"><img src="navigation bar/soup1.jpg" class="cat-icon" alt="Soup" onerror="this.src='logo.png'">Soup</a>
+      <a href="#fasting"><img src="navigation bar/shabuvada.jpg" class="cat-icon" alt="Fasting" onerror="this.src='logo.png'">Fasting</a>
+      <a href="#manchurian"><img src="navigation bar/manchuriandry.jpg" class="cat-icon" alt="Manchurian" onerror="this.src='logo.png'">Manchurian</a>
+      <a href="#pavbhaji"><img src="navigation bar/pavbhaji.jpg" class="cat-icon" alt="Pavbhaji" onerror="this.src='logo.png'">Pavbhaji</a>
+      <a href="#misal-pav"><img src="navigation bar/misalpav.jpg" class="cat-icon" alt="Misal Pav" onerror="this.src='logo.png'">Misal Pav</a>
+      <a href="#fries"><img src="navigation bar/fries1.jpg" class="cat-icon" alt="Fries" onerror="this.src='logo.png'">Fries</a>
+      <a href="#burger"><img src="navigation bar/burger1.jpg" class="cat-icon" alt="Burger" onerror="this.src='logo.png'">Burger</a>
+      <a href="#sandwich"><img src="navigation bar/sandwich1.jpg" class="cat-icon" alt="Sandwich" onerror="this.src='logo.png'">Sandwich</a>
+      <a href="#toast"><img src="navigation bar/toast1.jpg" class="cat-icon" alt="Toast" onerror="this.src='logo.png'">Toast</a>
+      <a href="#rice"><img src="navigation bar/rice1.jpg" class="cat-icon" alt="Rice" onerror="this.src='logo.png'">Rice</a>
+      <a href="#noodles"><img src="navigation bar/noodle1.jpg" class="cat-icon" alt="Noodles" onerror="this.src='logo.png'">Noodles</a>
+      <a href="#momos"><img src="navigation bar/momo1.jpg" class="cat-icon" alt="Momos" onerror="this.src='logo.png'">Momos</a>
+      <a href="#pizza"><img src="navigation bar/pizza1.jpg" class="cat-icon" alt="Pizza" onerror="this.src='logo.png'">Pizza</a>
+      <a href="#cold-beverage"><img src="navigation bar/cold1.jpg" class="cat-icon" alt="Cold Beverage" onerror="this.src='logo.png'">Cold Beverage</a>
+      <a href="#mastani"><img src="navigation bar/mastani1.jpg" class="cat-icon" alt="Mastani" onerror="this.src='logo.png'">Mastani</a>
+      <a href="#milkshake"><img src="navigation bar/shake1.jpg" class="cat-icon" alt="Milkshake" onerror="this.src='logo.png'">Milkshake</a>
     </nav>
     <button type="button" class="scroll-btn right" onclick="scrollCategory(250)">❯</button>
   </div>
@@ -692,25 +696,25 @@
       <h2 style="font-size: 1.25rem; color: var(--maroon); margin-bottom: 12px;">🔥 Sadguru Special / Best Sellers</h2>
       <div class="best-selling-scroll">
         <div class="bs-card">
-          <img src="navigation bar/cold1.jpg" onerror="this.src='logo.png'">
+          <img src="navigation bar/cold1.jpg" alt="Cold Coffee" onerror="this.src='logo.png'">
           <h4>Cold Coffee</h4>
           <p>₹55</p>
           <button onclick="addToCart('Cold Coffee', 55)">Add</button>
         </div>
         <div class="bs-card">
-          <img src="navigation bar/misalpav.jpg" onerror="this.src='logo.png'">
+          <img src="navigation bar/misalpav.jpg" alt="Misal Pav" onerror="this.src='logo.png'">
           <h4>Misal Pav</h4>
           <p>₹80</p>
           <button onclick="addToCart('Misal Pav', 80)">Add</button>
         </div>
         <div class="bs-card">
-          <img src="navigation bar/pavbhaji.jpg" onerror="this.src='logo.png'">
+          <img src="navigation bar/pavbhaji.jpg" alt="Pav Bhaji" onerror="this.src='logo.png'">
           <h4>Pav Bhaji</h4>
           <p>₹60</p>
           <button onclick="addToCart('Pav Bhaji', 60)">Add</button>
         </div>
         <div class="bs-card">
-          <img src="navigation bar/pizza1.jpg" onerror="this.src='logo.png'">
+          <img src="navigation bar/pizza1.jpg" alt="Cheese Pizza" onerror="this.src='logo.png'">
           <h4>Cheese Pizza</h4>
           <p>₹100</p>
           <button onclick="addToCart('Cheese Pizza', 100)">Add</button>
@@ -722,16 +726,16 @@
     <section id="starter" class="menu-section">
       <h2 class="section-title">Starter (स्टार्टर)</h2>
       <div class="menu-grid">
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Chainese Bhel</h3><p>चायनीज भेळ</p></div><div class="card-right"><div class="item-price">₹90</div><button class="add-btn" onclick="addToCart('Chainese Bhel', 90)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Manchurian Crispy</h3><p>मंचूरियन क्रिस्पी</p></div><div class="card-right"><div class="item-price">₹90</div><button class="add-btn" onclick="addToCart('Manchurian Crispy', 90)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Potato Crispy</h3><p>पोटॅटो क्रिस्पी</p></div><div class="card-right"><div class="item-price">₹100</div><button class="add-btn" onclick="addToCart('Potato Crispy', 100)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Veg Crispy</h3><p>व्हेज क्रिस्पी</p></div><div class="card-right"><div class="item-price">₹130</div><button class="add-btn" onclick="addToCart('Veg Crispy', 130)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Paneer Crispy</h3><p>पनीर क्रिस्पी</p></div><div class="card-right"><div class="item-price">₹140</div><button class="add-btn" onclick="addToCart('Paneer Crispy', 140)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Chilli Potato</h3><p>चिली पोटॅटो</p></div><div class="card-right"><div class="item-price">₹130</div><button class="add-btn" onclick="addToCart('Chilli Potato', 130)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Mashroom Chilli</h3><p>मशरूम चिली</p></div><div class="card-right"><div class="item-price">₹150</div><button class="add-btn" onclick="addToCart('Mashroom Chilli', 150)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Paneer chilli</h3><p>पनीर चिली</p></div><div class="card-right"><div class="item-price">₹170</div><button class="add-btn" onclick="addToCart('Paneer chilli', 170)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Baby Corn Chilli</h3><p>बेबी कॉर्न चिली</p></div><div class="card-right"><div class="item-price">₹180</div><button class="add-btn" onclick="addToCart('Baby Corn Chilli', 180)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Veg Jangali</h3><p>व्हेज जंगली</p></div><div class="card-right"><div class="item-price">₹190</div><button class="add-btn" onclick="addToCart('Veg Jangali', 190)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Chinese Bhel" class="item-img"><div class="item-info"><h3>Chinese Bhel</h3><p>चायनीज भेळ</p></div><div class="card-right"><div class="item-price">₹90</div><button class="add-btn" onclick="addToCart('Chinese Bhel', 90)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Manchurian Crispy" class="item-img"><div class="item-info"><h3>Manchurian Crispy</h3><p>मंचूरियन क्रिस्पी</p></div><div class="card-right"><div class="item-price">₹90</div><button class="add-btn" onclick="addToCart('Manchurian Crispy', 90)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Potato Crispy" class="item-img"><div class="item-info"><h3>Potato Crispy</h3><p>पोटॅटो क्रिस्पी</p></div><div class="card-right"><div class="item-price">₹100</div><button class="add-btn" onclick="addToCart('Potato Crispy', 100)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Veg Crispy" class="item-img"><div class="item-info"><h3>Veg Crispy</h3><p>व्हेज क्रिस्पी</p></div><div class="card-right"><div class="item-price">₹130</div><button class="add-btn" onclick="addToCart('Veg Crispy', 130)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Paneer Crispy" class="item-img"><div class="item-info"><h3>Paneer Crispy</h3><p>पनीर क्रिस्पी</p></div><div class="card-right"><div class="item-price">₹140</div><button class="add-btn" onclick="addToCart('Paneer Crispy', 140)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Chilli Potato" class="item-img"><div class="item-info"><h3>Chilli Potato</h3><p>चिली पोटॅटो</p></div><div class="card-right"><div class="item-price">₹130</div><button class="add-btn" onclick="addToCart('Chilli Potato', 130)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Mushroom Chilli" class="item-img"><div class="item-info"><h3>Mushroom Chilli</h3><p>मशरूम चिली</p></div><div class="card-right"><div class="item-price">₹150</div><button class="add-btn" onclick="addToCart('Mushroom Chilli', 150)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Paneer Chilli" class="item-img"><div class="item-info"><h3>Paneer Chilli</h3><p>पनीर चिली</p></div><div class="card-right"><div class="item-price">₹170</div><button class="add-btn" onclick="addToCart('Paneer Chilli', 170)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Baby Corn Chilli" class="item-img"><div class="item-info"><h3>Baby Corn Chilli</h3><p>बेबी कॉर्न चिली</p></div><div class="card-right"><div class="item-price">₹180</div><button class="add-btn" onclick="addToCart('Baby Corn Chilli', 180)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Veg Jangali" class="item-img"><div class="item-info"><h3>Veg Jangali</h3><p>व्हेज जंगली</p></div><div class="card-right"><div class="item-price">₹190</div><button class="add-btn" onclick="addToCart('Veg Jangali', 190)">Add</button></div></div>
       </div>
     </section>
 
@@ -739,23 +743,23 @@
     <section id="snacks" class="menu-section">
       <h2 class="section-title">Snacks (स्नॅक्स)</h2>
       <div class="menu-grid">
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Wada Pav</h3><p>वडापाव</p></div><div class="card-right"><div class="item-price">₹20</div><button class="add-btn" onclick="addToCart('Wada Pav', 20)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Sangam wada</h3><p>संगमवडा</p></div><div class="card-right"><div class="item-price">₹40</div><button class="add-btn" onclick="addToCart('Sangam wada', 40)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Schezwan Wada pav</h3><p>शेजवान वडापाव</p></div><div class="card-right"><div class="item-price">₹50</div><button class="add-btn" onclick="addToCart('Schezwan Wada pav', 50)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Masala Pav Jodi</h3><p>मसाला पाव जोडी</p></div><div class="card-right"><div class="item-price">₹60</div><button class="add-btn" onclick="addToCart('Masala Pav Jodi', 60)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Wada Pav" class="item-img"><div class="item-info"><h3>Wada Pav</h3><p>वडापाव</p></div><div class="card-right"><div class="item-price">₹20</div><button class="add-btn" onclick="addToCart('Wada Pav', 20)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Sangam Wada" class="item-img"><div class="item-info"><h3>Sangam Wada</h3><p>संगमवडा</p></div><div class="card-right"><div class="item-price">₹40</div><button class="add-btn" onclick="addToCart('Sangam Wada', 40)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Schezwan Wada Pav" class="item-img"><div class="item-info"><h3>Schezwan Wada Pav</h3><p>शेजवान वडापाव</p></div><div class="card-right"><div class="item-price">₹50</div><button class="add-btn" onclick="addToCart('Schezwan Wada Pav', 50)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Masala Pav Jodi" class="item-img"><div class="item-info"><h3>Masala Pav Jodi</h3><p>मसाला पाव जोडी</p></div><div class="card-right"><div class="item-price">₹60</div><button class="add-btn" onclick="addToCart('Masala Pav Jodi', 60)">Add</button></div></div>
       </div>
     </section>
 
     <!-- 3. Soup -->
     <section id="soup" class="menu-section">
-      <h2 class="section-title">Soup (सुप)</h2>
+      <h2 class="section-title">Soup (सूप)</h2>
       <div class="menu-grid">
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Manchaw Soup</h3><p>मंचाव सुप</p></div><div class="card-right"><div class="item-price">₹60</div><button class="add-btn" onclick="addToCart('Manchaw Soup', 60)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Ginger Soup</h3><p>जिंजर सुप</p></div><div class="card-right"><div class="item-price">₹70</div><button class="add-btn" onclick="addToCart('Ginger Soup', 70)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>GarlicSoup</h3><p>गार्लिक सुप</p></div><div class="card-right"><div class="item-price">₹70</div><button class="add-btn" onclick="addToCart('GarlicSoup', 70)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Shejwan Soup</h3><p>शेजवान सुप</p></div><div class="card-right"><div class="item-price">₹80</div><button class="add-btn" onclick="addToCart('Shejwan Soup', 80)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Mashroom Soup</h3><p>मशरूम सुप</p></div><div class="card-right"><div class="item-price">₹90</div><button class="add-btn" onclick="addToCart('Mashroom Soup', 90)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Hot And Sour Soup</h3><p>हॉट अँड सौर सूप</p></div><div class="card-right"><div class="item-price">₹100</div><button class="add-btn" onclick="addToCart('Hot And Sour Soup', 100)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Manchow Soup" class="item-img"><div class="item-info"><h3>Manchow Soup</h3><p>मंचाव सूप</p></div><div class="card-right"><div class="item-price">₹60</div><button class="add-btn" onclick="addToCart('Manchow Soup', 60)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Ginger Soup" class="item-img"><div class="item-info"><h3>Ginger Soup</h3><p>जिंजर सूप</p></div><div class="card-right"><div class="item-price">₹70</div><button class="add-btn" onclick="addToCart('Ginger Soup', 70)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Garlic Soup" class="item-img"><div class="item-info"><h3>Garlic Soup</h3><p>गार्लिक सूप</p></div><div class="card-right"><div class="item-price">₹70</div><button class="add-btn" onclick="addToCart('Garlic Soup', 70)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Schezwan Soup" class="item-img"><div class="item-info"><h3>Schezwan Soup</h3><p>शेजवान सूप</p></div><div class="card-right"><div class="item-price">₹80</div><button class="add-btn" onclick="addToCart('Schezwan Soup', 80)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Mushroom Soup" class="item-img"><div class="item-info"><h3>Mushroom Soup</h3><p>मशरूम सूप</p></div><div class="card-right"><div class="item-price">₹90</div><button class="add-btn" onclick="addToCart('Mushroom Soup', 90)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Hot And Sour Soup" class="item-img"><div class="item-info"><h3>Hot And Sour Soup</h3><p>हॉट अँड सौर सूप</p></div><div class="card-right"><div class="item-price">₹100</div><button class="add-btn" onclick="addToCart('Hot And Sour Soup', 100)">Add</button></div></div>
       </div>
     </section>
 
@@ -763,9 +767,9 @@
     <section id="fasting" class="menu-section">
       <h2 class="section-title">Fasting (उपवास)</h2>
       <div class="menu-grid">
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>French fries</h3><p>फ्रेंच फ्राईज</p></div><div class="card-right"><div class="item-price">₹60</div><button class="add-btn" onclick="addToCart('French fries', 60)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Shabu Khichadi</h3><p>शाबु खिचडी</p></div><div class="card-right"><div class="item-price">₹60</div><button class="add-btn" onclick="addToCart('Shabu Khichadi', 60)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Shabu Wada</h3><p>शाबु वडा</p></div><div class="card-right"><div class="item-price">₹70</div><button class="add-btn" onclick="addToCart('Shabu Wada', 70)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="French Fries" class="item-img"><div class="item-info"><h3>French Fries</h3><p>फ्रेंच फ्राईज</p></div><div class="card-right"><div class="item-price">₹60</div><button class="add-btn" onclick="addToCart('French Fries', 60)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Shabu Khichadi" class="item-img"><div class="item-info"><h3>Shabu Khichadi</h3><p>शाबु खिचडी</p></div><div class="card-right"><div class="item-price">₹60</div><button class="add-btn" onclick="addToCart('Shabu Khichadi', 60)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Shabu Wada" class="item-img"><div class="item-info"><h3>Shabu Wada</h3><p>शाबु वडा</p></div><div class="card-right"><div class="item-price">₹70</div><button class="add-btn" onclick="addToCart('Shabu Wada', 70)">Add</button></div></div>
       </div>
     </section>
 
@@ -773,14 +777,14 @@
     <section id="manchurian" class="menu-section">
       <h2 class="section-title">Manchurian (मंच्युरियन)</h2>
       <div class="menu-grid">
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Manchurian Dry</h3><p>मंच्युरियन ड्राय</p></div><div class="card-right"><div class="item-price">₹120</div><button class="add-btn" onclick="addToCart('Manchurian Dry', 120)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Manchurian Gravy</h3><p>मंचुरियन ग्रेव्ही</p></div><div class="card-right"><div class="item-price">₹130</div><button class="add-btn" onclick="addToCart('Manchurian Gravy', 130)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Flower Manchurian</h3><p>फ्लावर मंचुरियन</p></div><div class="card-right"><div class="item-price">₹140</div><button class="add-btn" onclick="addToCart('Flower Manchurian', 140)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Ginger Manchurian</h3><p>जिंजर मंचुरियन</p></div><div class="card-right"><div class="item-price">₹150</div><button class="add-btn" onclick="addToCart('Ginger Manchurian', 150)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Garlic Manchurian</h3><p>गार्लिक मंचुरियन</p></div><div class="card-right"><div class="item-price">₹150</div><button class="add-btn" onclick="addToCart('Garlic Manchurian', 150)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Paneer Manchurian</h3><p>पनीर मंच्युरियन</p></div><div class="card-right"><div class="item-price">₹160</div><button class="add-btn" onclick="addToCart('Paneer Manchurian', 160)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Mushroom Manchurian</h3><p>मशरूम मंच्युरियन</p></div><div class="card-right"><div class="item-price">₹160</div><button class="add-btn" onclick="addToCart('Mushroom Manchurian', 160)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Hong Kong Manchurian</h3><p>हाँग काँग मंच्युरियन</p></div><div class="card-right"><div class="item-price">₹170</div><button class="add-btn" onclick="addToCart('Hong Kong Manchurian', 170)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Manchurian Dry" class="item-img"><div class="item-info"><h3>Manchurian Dry</h3><p>मंच्युरियन ड्राय</p></div><div class="card-right"><div class="item-price">₹120</div><button class="add-btn" onclick="addToCart('Manchurian Dry', 120)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Manchurian Gravy" class="item-img"><div class="item-info"><h3>Manchurian Gravy</h3><p>मंचुरियन ग्रेव्ही</p></div><div class="card-right"><div class="item-price">₹130</div><button class="add-btn" onclick="addToCart('Manchurian Gravy', 130)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Flower Manchurian" class="item-img"><div class="item-info"><h3>Flower Manchurian</h3><p>फ्लावर मंचुरियन</p></div><div class="card-right"><div class="item-price">₹140</div><button class="add-btn" onclick="addToCart('Flower Manchurian', 140)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Ginger Manchurian" class="item-img"><div class="item-info"><h3>Ginger Manchurian</h3><p>जिंजर मंचुरियन</p></div><div class="card-right"><div class="item-price">₹150</div><button class="add-btn" onclick="addToCart('Ginger Manchurian', 150)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Garlic Manchurian" class="item-img"><div class="item-info"><h3>Garlic Manchurian</h3><p>गार्लिक मंचुरियन</p></div><div class="card-right"><div class="item-price">₹150</div><button class="add-btn" onclick="addToCart('Garlic Manchurian', 150)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Paneer Manchurian" class="item-img"><div class="item-info"><h3>Paneer Manchurian</h3><p>पनीर मंच्युरियन</p></div><div class="card-right"><div class="item-price">₹160</div><button class="add-btn" onclick="addToCart('Paneer Manchurian', 160)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Mushroom Manchurian" class="item-img"><div class="item-info"><h3>Mushroom Manchurian</h3><p>मशरूम मंच्युरियन</p></div><div class="card-right"><div class="item-price">₹160</div><button class="add-btn" onclick="addToCart('Mushroom Manchurian', 160)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Hong Kong Manchurian" class="item-img"><div class="item-info"><h3>Hong Kong Manchurian</h3><p>हाँग काँग मंच्युरियन</p></div><div class="card-right"><div class="item-price">₹170</div><button class="add-btn" onclick="addToCart('Hong Kong Manchurian', 170)">Add</button></div></div>
       </div>
     </section>
 
@@ -788,13 +792,13 @@
     <section id="pavbhaji" class="menu-section">
       <h2 class="section-title">Pavbhaji (पावभाजी)</h2>
       <div class="menu-grid">
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Pav Bhaji</h3><p>पाव भाजी</p></div><div class="card-right"><div class="item-price">₹60</div><button class="add-btn" onclick="addToCart('Pav Bhaji', 60)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Mashroom Pav Bhaji</h3><p>मशरूम पाव भाजी</p></div><div class="card-right"><div class="item-price">₹70</div><button class="add-btn" onclick="addToCart('Mashroom Pav Bhaji', 70)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Cheese Pav Bhaji</h3><p>चीज पाव भाजी</p></div><div class="card-right"><div class="item-price">₹90</div><button class="add-btn" onclick="addToCart('Cheese Pav Bhaji', 90)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Paneer Pav Bhaji</h3><p>पनीर पाव भाजी</p></div><div class="card-right"><div class="item-price">₹100</div><button class="add-btn" onclick="addToCart('Paneer Pav Bhaji', 100)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Spl. Pav Bhaji</h3><p>स्पे. पाव भाजी</p></div><div class="card-right"><div class="item-price">₹130</div><button class="add-btn" onclick="addToCart('Spl. Pav Bhaji', 130)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Ext. Pav Jodi (with Butter)</h3><p>एक्स्ट्रा पाव जोडी</p></div><div class="card-right"><div class="item-price">₹20</div><button class="add-btn" onclick="addToCart('Ext. Pav Jodi (with Butter)', 20)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Ext.Bhaji Vati (with Butter)</h3><p>एक्स्ट्रा भाजी वाटी</p></div><div class="card-right"><div class="item-price">₹40</div><button class="add-btn" onclick="addToCart('Ext.Bhaji Vati (with Butter)', 40)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Pav Bhaji" class="item-img"><div class="item-info"><h3>Pav Bhaji</h3><p>पाव भाजी</p></div><div class="card-right"><div class="item-price">₹60</div><button class="add-btn" onclick="addToCart('Pav Bhaji', 60)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Mushroom Pav Bhaji" class="item-img"><div class="item-info"><h3>Mushroom Pav Bhaji</h3><p>मशरूम पाव भाजी</p></div><div class="card-right"><div class="item-price">₹70</div><button class="add-btn" onclick="addToCart('Mushroom Pav Bhaji', 70)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Cheese Pav Bhaji" class="item-img"><div class="item-info"><h3>Cheese Pav Bhaji</h3><p>चीज पाव भाजी</p></div><div class="card-right"><div class="item-price">₹90</div><button class="add-btn" onclick="addToCart('Cheese Pav Bhaji', 90)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Paneer Pav Bhaji" class="item-img"><div class="item-info"><h3>Paneer Pav Bhaji</h3><p>पनीर पाव भाजी</p></div><div class="card-right"><div class="item-price">₹100</div><button class="add-btn" onclick="addToCart('Paneer Pav Bhaji', 100)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Spl. Pav Bhaji" class="item-img"><div class="item-info"><h3>Spl. Pav Bhaji</h3><p>स्पे. पाव भाजी</p></div><div class="card-right"><div class="item-price">₹130</div><button class="add-btn" onclick="addToCart('Spl. Pav Bhaji', 130)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Ext. Pav Jodi" class="item-img"><div class="item-info"><h3>Ext. Pav Jodi (with Butter)</h3><p>एक्स्ट्रा पाव जोडी</p></div><div class="card-right"><div class="item-price">₹20</div><button class="add-btn" onclick="addToCart('Ext. Pav Jodi (with Butter)', 20)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Ext. Bhaji Vati" class="item-img"><div class="item-info"><h3>Ext. Bhaji Vati (with Butter)</h3><p>एक्स्ट्रा भाजी वाटी</p></div><div class="card-right"><div class="item-price">₹40</div><button class="add-btn" onclick="addToCart('Ext. Bhaji Vati (with Butter)', 40)">Add</button></div></div>
       </div>
     </section>
 
@@ -802,9 +806,9 @@
     <section id="misal-pav" class="menu-section">
       <h2 class="section-title">Misal Pav (मिसळपाव)</h2>
       <div class="menu-grid">
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Misal Pav</h3><p>मिसळ पाव</p></div><div class="card-right"><div class="item-price">₹80</div><button class="add-btn" onclick="addToCart('Misal Pav', 80)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Dahi Misal Pav</h3><p>दही मिसळ पाव</p></div><div class="card-right"><div class="item-price">₹100</div><button class="add-btn" onclick="addToCart('Dahi Misal Pav', 100)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Spl. Misal Pav</h3><p>स्पे. मिसळ पाव</p></div><div class="card-right"><div class="item-price">₹150</div><button class="add-btn" onclick="addToCart('Spl. Misal Pav', 150)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Misal Pav" class="item-img"><div class="item-info"><h3>Misal Pav</h3><p>मिसळ पाव</p></div><div class="card-right"><div class="item-price">₹80</div><button class="add-btn" onclick="addToCart('Misal Pav', 80)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Dahi Misal Pav" class="item-img"><div class="item-info"><h3>Dahi Misal Pav</h3><p>दही मिसळ पाव</p></div><div class="card-right"><div class="item-price">₹100</div><button class="add-btn" onclick="addToCart('Dahi Misal Pav', 100)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Spl. Misal Pav" class="item-img"><div class="item-info"><h3>Spl. Misal Pav</h3><p>स्पे. मिसळ पाव</p></div><div class="card-right"><div class="item-price">₹150</div><button class="add-btn" onclick="addToCart('Spl. Misal Pav', 150)">Add</button></div></div>
       </div>
     </section>
 
@@ -812,10 +816,10 @@
     <section id="fries" class="menu-section">
       <h2 class="section-title">Fries (फ्राईज)</h2>
       <div class="menu-grid">
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Classic Salted French Fries</h3><p>क्लासिक सॉल्टेड फ्रेंच फ्राईज</p></div><div class="card-right"><div class="item-price">₹70</div><button class="add-btn" onclick="addToCart('Classic Salted French Fries', 70)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Peri Peri French Fries</h3><p>पेरी पेरी फ्रेंच फ्राईज</p></div><div class="card-right"><div class="item-price">₹80</div><button class="add-btn" onclick="addToCart('Peri Peri French Fries', 80)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Desi Masala French Fries</h3><p>देसी मसाला फ्रेंच फ्राईज</p></div><div class="card-right"><div class="item-price">₹90</div><button class="add-btn" onclick="addToCart('Desi Masala French Fries', 90)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Cheesy French Fries</h3><p>चीझी फ्रेंच फ्राईज</p></div><div class="card-right"><div class="item-price">₹100</div><button class="add-btn" onclick="addToCart('Cheesy French Fries', 100)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Classic Salted French Fries" class="item-img"><div class="item-info"><h3>Classic Salted French Fries</h3><p>क्लासिक सॉल्टेड फ्रेंच फ्राईज</p></div><div class="card-right"><div class="item-price">₹70</div><button class="add-btn" onclick="addToCart('Classic Salted French Fries', 70)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Peri Peri French Fries" class="item-img"><div class="item-info"><h3>Peri Peri French Fries</h3><p>पेरी पेरी फ्रेंच फ्राईज</p></div><div class="card-right"><div class="item-price">₹80</div><button class="add-btn" onclick="addToCart('Peri Peri French Fries', 80)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Desi Masala French Fries" class="item-img"><div class="item-info"><h3>Desi Masala French Fries</h3><p>देसी मसाला फ्रेंच फ्राईज</p></div><div class="card-right"><div class="item-price">₹90</div><button class="add-btn" onclick="addToCart('Desi Masala French Fries', 90)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Cheesy French Fries" class="item-img"><div class="item-info"><h3>Cheesy French Fries</h3><p>चीझी फ्रेंच फ्राईज</p></div><div class="card-right"><div class="item-price">₹100</div><button class="add-btn" onclick="addToCart('Cheesy French Fries', 100)">Add</button></div></div>
       </div>
     </section>
 
@@ -823,13 +827,13 @@
     <section id="burger" class="menu-section">
       <h2 class="section-title">Burger (बर्गर)</h2>
       <div class="menu-grid">
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Cheese Burger</h3><p>चीज बर्गर</p></div><div class="card-right"><div class="item-price">₹60</div><button class="add-btn" onclick="addToCart('Cheese Burger', 60)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Veg Cheese Burger</h3><p>व्हेज चीज बर्गर</p></div><div class="card-right"><div class="item-price">₹70</div><button class="add-btn" onclick="addToCart('Veg Cheese Burger', 70)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Paneer Cheese Burger</h3><p>पनीर चीज बर्गर</p></div><div class="card-right"><div class="item-price">₹80</div><button class="add-btn" onclick="addToCart('Paneer Cheese Burger', 80)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Veg Paneer Cheese Burger</h3><p>व्हेज पनीर चीज बर्गर</p></div><div class="card-right"><div class="item-price">₹90</div><button class="add-btn" onclick="addToCart('Veg Paneer Cheese Burger', 90)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Cheese Grilled Burger</h3><p>चीज ग्रिल्ड बर्गर</p></div><div class="card-right"><div class="item-price">₹100</div><button class="add-btn" onclick="addToCart('Cheese Grilled Burger', 100)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Veg Grilled Burger</h3><p>व्हेज ग्रील्ड बर्गर</p></div><div class="card-right"><div class="item-price">₹110</div><button class="add-btn" onclick="addToCart('Veg Grilled Burger', 110)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Doubble cheese Burger</h3><p>डबल चीज बर्गर</p></div><div class="card-right"><div class="item-price">₹120</div><button class="add-btn" onclick="addToCart('Doubble cheese Burger', 120)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Cheese Burger" class="item-img"><div class="item-info"><h3>Cheese Burger</h3><p>चीज बर्गर</p></div><div class="card-right"><div class="item-price">₹60</div><button class="add-btn" onclick="addToCart('Cheese Burger', 60)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Veg Cheese Burger" class="item-img"><div class="item-info"><h3>Veg Cheese Burger</h3><p>व्हेज चीज बर्गर</p></div><div class="card-right"><div class="item-price">₹70</div><button class="add-btn" onclick="addToCart('Veg Cheese Burger', 70)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Paneer Cheese Burger" class="item-img"><div class="item-info"><h3>Paneer Cheese Burger</h3><p>पनीर चीज बर्गर</p></div><div class="card-right"><div class="item-price">₹80</div><button class="add-btn" onclick="addToCart('Paneer Cheese Burger', 80)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Veg Paneer Cheese Burger" class="item-img"><div class="item-info"><h3>Veg Paneer Cheese Burger</h3><p>व्हेज पनीर चीज बर्गर</p></div><div class="card-right"><div class="item-price">₹90</div><button class="add-btn" onclick="addToCart('Veg Paneer Cheese Burger', 90)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Cheese Grilled Burger" class="item-img"><div class="item-info"><h3>Cheese Grilled Burger</h3><p>चीज ग्रिल्ड बर्गर</p></div><div class="card-right"><div class="item-price">₹100</div><button class="add-btn" onclick="addToCart('Cheese Grilled Burger', 100)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Veg Grilled Burger" class="item-img"><div class="item-info"><h3>Veg Grilled Burger</h3><p>व्हेज ग्रील्ड बर्गर</p></div><div class="card-right"><div class="item-price">₹110</div><button class="add-btn" onclick="addToCart('Veg Grilled Burger', 110)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Double Cheese Burger" class="item-img"><div class="item-info"><h3>Double Cheese Burger</h3><p>डबल चीज बर्गर</p></div><div class="card-right"><div class="item-price">₹120</div><button class="add-btn" onclick="addToCart('Double Cheese Burger', 120)">Add</button></div></div>
       </div>
     </section>
 
@@ -837,16 +841,16 @@
     <section id="sandwich" class="menu-section">
       <h2 class="section-title">Sandwich (सॅण्डविच)</h2>
       <div class="menu-grid">
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Chocolate Sandwich</h3><p>चॉकलेट सॅण्डविच</p></div><div class="card-right"><div class="item-price">₹50</div><button class="add-btn" onclick="addToCart('Chocolate Sandwich', 50)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Jam Sandwich</h3><p>जाम सॅण्डविच</p></div><div class="card-right"><div class="item-price">₹50</div><button class="add-btn" onclick="addToCart('Jam Sandwich', 50)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Club Sandwich</h3><p>क्लब सॅण्डविच</p></div><div class="card-right"><div class="item-price">₹75</div><button class="add-btn" onclick="addToCart('Club Sandwich', 75)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Cheese Grilled Sandwich</h3><p>चीज ग्रील्ड सॅण्डविच</p></div><div class="card-right"><div class="item-price">₹75</div><button class="add-btn" onclick="addToCart('Cheese Grilled Sandwich', 75)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Corn Cheese Sandwich</h3><p>कॉर्न चीज सॅण्डविच</p></div><div class="card-right"><div class="item-price">₹85</div><button class="add-btn" onclick="addToCart('Corn Cheese Sandwich', 85)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Veg Cheese Grilled Sandwich</h3><p>व्हेज चीज ग्रील्ड सॅण्डविच</p></div><div class="card-right"><div class="item-price">₹95</div><button class="add-btn" onclick="addToCart('Veg Cheese Grilled Sandwich', 95)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Veg Corn Cheese Sandwich</h3><p>वेज कॉर्न चीज सॅण्डविच</p></div><div class="card-right"><div class="item-price">₹100</div><button class="add-btn" onclick="addToCart('Veg Corn Cheese Sandwich', 100)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Paneer Cheese Sandwich</h3><p>पनीर चीज सॅण्डविच</p></div><div class="card-right"><div class="item-price">₹110</div><button class="add-btn" onclick="addToCart('Paneer Cheese Sandwich', 110)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Veg Paneer Cheese Sandwich</h3><p>व्हेज पनीर चीज सॅण्डविच</p></div><div class="card-right"><div class="item-price">₹120</div><button class="add-btn" onclick="addToCart('Veg Paneer Cheese Sandwich', 120)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Peri Peri Paneer Sandwich</h3><p>पेरी पेरी पनीर सॅण्डविच</p></div><div class="card-right"><div class="item-price">₹130</div><button class="add-btn" onclick="addToCart('Peri Peri Paneer Sandwich', 130)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Chocolate Sandwich" class="item-img"><div class="item-info"><h3>Chocolate Sandwich</h3><p>चॉकलेट सॅण्डविच</p></div><div class="card-right"><div class="item-price">₹50</div><button class="add-btn" onclick="addToCart('Chocolate Sandwich', 50)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Jam Sandwich" class="item-img"><div class="item-info"><h3>Jam Sandwich</h3><p>जाम सॅण्डविच</p></div><div class="card-right"><div class="item-price">₹50</div><button class="add-btn" onclick="addToCart('Jam Sandwich', 50)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Club Sandwich" class="item-img"><div class="item-info"><h3>Club Sandwich</h3><p>क्लब सॅण्डविच</p></div><div class="card-right"><div class="item-price">₹75</div><button class="add-btn" onclick="addToCart('Club Sandwich', 75)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Cheese Grilled Sandwich" class="item-img"><div class="item-info"><h3>Cheese Grilled Sandwich</h3><p>चीज ग्रील्ड सॅण्डविच</p></div><div class="card-right"><div class="item-price">₹75</div><button class="add-btn" onclick="addToCart('Cheese Grilled Sandwich', 75)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Corn Cheese Sandwich" class="item-img"><div class="item-info"><h3>Corn Cheese Sandwich</h3><p>कॉर्न चीज सॅण्डविच</p></div><div class="card-right"><div class="item-price">₹85</div><button class="add-btn" onclick="addToCart('Corn Cheese Sandwich', 85)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Veg Cheese Grilled Sandwich" class="item-img"><div class="item-info"><h3>Veg Cheese Grilled Sandwich</h3><p>व्हेज चीज ग्रील्ड सॅण्डविच</p></div><div class="card-right"><div class="item-price">₹95</div><button class="add-btn" onclick="addToCart('Veg Cheese Grilled Sandwich', 95)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Veg Corn Cheese Sandwich" class="item-img"><div class="item-info"><h3>Veg Corn Cheese Sandwich</h3><p>वेज कॉर्न चीज सॅण्डविच</p></div><div class="card-right"><div class="item-price">₹100</div><button class="add-btn" onclick="addToCart('Veg Corn Cheese Sandwich', 100)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Paneer Cheese Sandwich" class="item-img"><div class="item-info"><h3>Paneer Cheese Sandwich</h3><p>पनीर चीज सॅण्डविच</p></div><div class="card-right"><div class="item-price">₹110</div><button class="add-btn" onclick="addToCart('Paneer Cheese Sandwich', 110)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Veg Paneer Cheese Sandwich" class="item-img"><div class="item-info"><h3>Veg Paneer Cheese Sandwich</h3><p>व्हेज पनीर चीज सॅण्डविच</p></div><div class="card-right"><div class="item-price">₹120</div><button class="add-btn" onclick="addToCart('Veg Paneer Cheese Sandwich', 120)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Peri Peri Paneer Sandwich" class="item-img"><div class="item-info"><h3>Peri Peri Paneer Sandwich</h3><p>पेरी पेरी पनीर सॅण्डविच</p></div><div class="card-right"><div class="item-price">₹130</div><button class="add-btn" onclick="addToCart('Peri Peri Paneer Sandwich', 130)">Add</button></div></div>
       </div>
     </section>
 
@@ -854,14 +858,14 @@
     <section id="toast" class="menu-section">
       <h2 class="section-title">Toast (टोस्ट)</h2>
       <div class="menu-grid">
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Roasted Chocolate Sandwich</h3><p>रोस्टेड चॉकलेट सॅण्डविच</p></div><div class="card-right"><div class="item-price">₹70</div><button class="add-btn" onclick="addToCart('Roasted Chocolate Sandwich', 70)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Garlic Toast</h3><p>गार्लिक टोस्ट</p></div><div class="card-right"><div class="item-price">₹80</div><button class="add-btn" onclick="addToCart('Garlic Toast', 80)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Cheese Toast Sandwich</h3><p>चीज टोस्ट सॅण्डविच</p></div><div class="card-right"><div class="item-price">₹90</div><button class="add-btn" onclick="addToCart('Cheese Toast Sandwich', 90)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Veg Toast Sandwich</h3><p>व्हेज टोस्ट सॅण्डविच</p></div><div class="card-right"><div class="item-price">₹100</div><button class="add-btn" onclick="addToCart('Veg Toast Sandwich', 100)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Cheese Chilli Garlic Toast</h3><p>चीज चिली गार्लिक टोस्ट</p></div><div class="card-right"><div class="item-price">₹110</div><button class="add-btn" onclick="addToCart('Cheese Chilli Garlic Toast', 110)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Corn Cheese Toast Sandwich</h3><p>कॉर्न चीज टोस्ट सॅण्डविच</p></div><div class="card-right"><div class="item-price">₹120</div><button class="add-btn" onclick="addToCart('Corn Cheese Toast Sandwich', 120)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Veg corn Toast Sandwich</h3><p>व्हेज कॉर्न चीज टोस्ट सॅण्डविच</p></div><div class="card-right"><div class="item-price">₹130</div><button class="add-btn" onclick="addToCart('Veg corn Toast Sandwich', 130)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Veg Paneer Toast Sandwich</h3><p>व्हेज पनीर चीज टोस्ट सॅण्डविच</p></div><div class="card-right"><div class="item-price">₹140</div><button class="add-btn" onclick="addToCart('Veg Paneer Toast Sandwich', 140)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Roasted Chocolate Sandwich" class="item-img"><div class="item-info"><h3>Roasted Chocolate Sandwich</h3><p>रोस्टेड चॉकलेट सॅण्डविच</p></div><div class="card-right"><div class="item-price">₹70</div><button class="add-btn" onclick="addToCart('Roasted Chocolate Sandwich', 70)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Garlic Toast" class="item-img"><div class="item-info"><h3>Garlic Toast</h3><p>गार्लिक टोस्ट</p></div><div class="card-right"><div class="item-price">₹80</div><button class="add-btn" onclick="addToCart('Garlic Toast', 80)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Cheese Toast Sandwich" class="item-img"><div class="item-info"><h3>Cheese Toast Sandwich</h3><p>चीज टोस्ट सॅण्डविच</p></div><div class="card-right"><div class="item-price">₹90</div><button class="add-btn" onclick="addToCart('Cheese Toast Sandwich', 90)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Veg Toast Sandwich" class="item-img"><div class="item-info"><h3>Veg Toast Sandwich</h3><p>व्हेज टोस्ट सॅण्डविच</p></div><div class="card-right"><div class="item-price">₹100</div><button class="add-btn" onclick="addToCart('Veg Toast Sandwich', 100)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Cheese Chilli Garlic Toast" class="item-img"><div class="item-info"><h3>Cheese Chilli Garlic Toast</h3><p>चीज चिली गार्लिक टोस्ट</p></div><div class="card-right"><div class="item-price">₹110</div><button class="add-btn" onclick="addToCart('Cheese Chilli Garlic Toast', 110)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Corn Cheese Toast Sandwich" class="item-img"><div class="item-info"><h3>Corn Cheese Toast Sandwich</h3><p>कॉर्न चीज टोस्ट सॅण्डविच</p></div><div class="card-right"><div class="item-price">₹120</div><button class="add-btn" onclick="addToCart('Corn Cheese Toast Sandwich', 120)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Veg Corn Toast Sandwich" class="item-img"><div class="item-info"><h3>Veg Corn Toast Sandwich</h3><p>व्हेज कॉर्न चीज टोस्ट सॅण्डविच</p></div><div class="card-right"><div class="item-price">₹130</div><button class="add-btn" onclick="addToCart('Veg Corn Toast Sandwich', 130)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Veg Paneer Toast Sandwich" class="item-img"><div class="item-info"><h3>Veg Paneer Toast Sandwich</h3><p>व्हेज पनीर चीज टोस्ट सॅण्डविच</p></div><div class="card-right"><div class="item-price">₹140</div><button class="add-btn" onclick="addToCart('Veg Paneer Toast Sandwich', 140)">Add</button></div></div>
       </div>
     </section>
 
@@ -869,17 +873,17 @@
     <section id="rice" class="menu-section">
       <h2 class="section-title">Rice (राईस) <span class="sub-label">Half / Full</span></h2>
       <div class="menu-grid">
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Fried Rice</h3><p>फ्राईड राईस</p></div><div class="card-right"><div class="item-price">₹70 / ₹130</div><div class="btn-group"><button class="add-btn" onclick="addToCart('Fried Rice (Half)', 70)">Half</button><button class="add-btn" onclick="addToCart('Fried Rice (Full)', 130)">Full</button></div></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Combo Rice</h3><p>कॉम्बो राईस</p></div><div class="card-right"><div class="item-price">₹80 / ₹150</div><div class="btn-group"><button class="add-btn" onclick="addToCart('Combo Rice (Half)', 80)">Half</button><button class="add-btn" onclick="addToCart('Combo Rice (Full)', 150)">Full</button></div></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Garlic Rice</h3><p>गार्लिक राईस</p></div><div class="card-right"><div class="item-price">₹80 / ₹150</div><div class="btn-group"><button class="add-btn" onclick="addToCart('Garlic Rice (Half)', 80)">Half</button><button class="add-btn" onclick="addToCart('Garlic Rice (Full)', 150)">Full</button></div></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Schezwan Rice</h3><p>शेजवान राईस</p></div><div class="card-right"><div class="item-price">₹80 / ₹150</div><div class="btn-group"><button class="add-btn" onclick="addToCart('Schezwan Rice (Half)', 80)">Half</button><button class="add-btn" onclick="addToCart('Schezwan Rice (Full)', 150)">Full</button></div></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Crispy Rice</h3><p>क्रिस्पी राईस</p></div><div class="card-right"><div class="item-price">₹90 / ₹170</div><div class="btn-group"><button class="add-btn" onclick="addToCart('Crispy Rice (Half)', 90)">Half</button><button class="add-btn" onclick="addToCart('Crispy Rice (Full)', 170)">Full</button></div></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Singapur Rice</h3><p>सिंगापूर राईस</p></div><div class="card-right"><div class="item-price">₹90 / ₹170</div><div class="btn-group"><button class="add-btn" onclick="addToCart('Singapur Rice (Half)', 90)">Half</button><button class="add-btn" onclick="addToCart('Singapur Rice (Full)', 170)">Full</button></div></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Hong Kong Rice</h3><p>हाँग काँग राईस</p></div><div class="card-right"><div class="item-price">₹90 / ₹170</div><div class="btn-group"><button class="add-btn" onclick="addToCart('Hong Kong Rice (Half)', 90)">Half</button><button class="add-btn" onclick="addToCart('Hong Kong Rice (Full)', 170)">Full</button></div></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Tripple Rice</h3><p>ट्रिपल राईस</p></div><div class="card-right"><div class="item-price">₹100 / ₹190</div><div class="btn-group"><button class="add-btn" onclick="addToCart('Tripple Rice (Half)', 100)">Half</button><button class="add-btn" onclick="addToCart('Tripple Rice (Full)', 190)">Full</button></div></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Manchurian Rice</h3><p>मंचुरियन राईस</p></div><div class="card-right"><div class="item-price">₹110 / ₹210</div><div class="btn-group"><button class="add-btn" onclick="addToCart('Manchurian Rice (Half)', 110)">Half</button><button class="add-btn" onclick="addToCart('Manchurian Rice (Full)', 210)">Full</button></div></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Mushroom Rice</h3><p>मशरूम राईस</p></div><div class="card-right"><div class="item-price">₹120 / ₹230</div><div class="btn-group"><button class="add-btn" onclick="addToCart('Mushroom Rice (Half)', 120)">Half</button><button class="add-btn" onclick="addToCart('Mushroom Rice (Full)', 230)">Full</button></div></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Paneer Rice</h3><p>पनीर राईस</p></div><div class="card-right"><div class="item-price">₹120 / ₹230</div><div class="btn-group"><button class="add-btn" onclick="addToCart('Paneer Rice (Half)', 120)">Half</button><button class="add-btn" onclick="addToCart('Paneer Rice (Full)', 230)">Full</button></div></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Fried Rice" class="item-img"><div class="item-info"><h3>Fried Rice</h3><p>फ्राईड राईस</p></div><div class="card-right"><div class="item-price">₹70 / ₹130</div><div class="btn-group"><button class="add-btn" onclick="addToCart('Fried Rice (Half)', 70)">Half</button><button class="add-btn" onclick="addToCart('Fried Rice (Full)', 130)">Full</button></div></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Combo Rice" class="item-img"><div class="item-info"><h3>Combo Rice</h3><p>कॉम्बो राईस</p></div><div class="card-right"><div class="item-price">₹80 / ₹150</div><div class="btn-group"><button class="add-btn" onclick="addToCart('Combo Rice (Half)', 80)">Half</button><button class="add-btn" onclick="addToCart('Combo Rice (Full)', 150)">Full</button></div></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Garlic Rice" class="item-img"><div class="item-info"><h3>Garlic Rice</h3><p>गार्लिक राईस</p></div><div class="card-right"><div class="item-price">₹80 / ₹150</div><div class="btn-group"><button class="add-btn" onclick="addToCart('Garlic Rice (Half)', 80)">Half</button><button class="add-btn" onclick="addToCart('Garlic Rice (Full)', 150)">Full</button></div></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Schezwan Rice" class="item-img"><div class="item-info"><h3>Schezwan Rice</h3><p>शेजवान राईस</p></div><div class="card-right"><div class="item-price">₹80 / ₹150</div><div class="btn-group"><button class="add-btn" onclick="addToCart('Schezwan Rice (Half)', 80)">Half</button><button class="add-btn" onclick="addToCart('Schezwan Rice (Full)', 150)">Full</button></div></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Crispy Rice" class="item-img"><div class="item-info"><h3>Crispy Rice</h3><p>क्रिस्पी राईस</p></div><div class="card-right"><div class="item-price">₹90 / ₹170</div><div class="btn-group"><button class="add-btn" onclick="addToCart('Crispy Rice (Half)', 90)">Half</button><button class="add-btn" onclick="addToCart('Crispy Rice (Full)', 170)">Full</button></div></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Singapore Rice" class="item-img"><div class="item-info"><h3>Singapore Rice</h3><p>सिंगापूर राईस</p></div><div class="card-right"><div class="item-price">₹90 / ₹170</div><div class="btn-group"><button class="add-btn" onclick="addToCart('Singapore Rice (Half)', 90)">Half</button><button class="add-btn" onclick="addToCart('Singapore Rice (Full)', 170)">Full</button></div></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Hong Kong Rice" class="item-img"><div class="item-info"><h3>Hong Kong Rice</h3><p>हाँग काँग राईस</p></div><div class="card-right"><div class="item-price">₹90 / ₹170</div><div class="btn-group"><button class="add-btn" onclick="addToCart('Hong Kong Rice (Half)', 90)">Half</button><button class="add-btn" onclick="addToCart('Hong Kong Rice (Full)', 170)">Full</button></div></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Triple Rice" class="item-img"><div class="item-info"><h3>Triple Rice</h3><p>ट्रिपल राईस</p></div><div class="card-right"><div class="item-price">₹100 / ₹190</div><div class="btn-group"><button class="add-btn" onclick="addToCart('Triple Rice (Half)', 100)">Half</button><button class="add-btn" onclick="addToCart('Triple Rice (Full)', 190)">Full</button></div></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Manchurian Rice" class="item-img"><div class="item-info"><h3>Manchurian Rice</h3><p>मंचुरियन राईस</p></div><div class="card-right"><div class="item-price">₹110 / ₹210</div><div class="btn-group"><button class="add-btn" onclick="addToCart('Manchurian Rice (Half)', 110)">Half</button><button class="add-btn" onclick="addToCart('Manchurian Rice (Full)', 210)">Full</button></div></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Mushroom Rice" class="item-img"><div class="item-info"><h3>Mushroom Rice</h3><p>मशरूम राईस</p></div><div class="card-right"><div class="item-price">₹120 / ₹230</div><div class="btn-group"><button class="add-btn" onclick="addToCart('Mushroom Rice (Half)', 120)">Half</button><button class="add-btn" onclick="addToCart('Mushroom Rice (Full)', 230)">Full</button></div></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Paneer Rice" class="item-img"><div class="item-info"><h3>Paneer Rice</h3><p>पनीर राईस</p></div><div class="card-right"><div class="item-price">₹120 / ₹230</div><div class="btn-group"><button class="add-btn" onclick="addToCart('Paneer Rice (Half)', 120)">Half</button><button class="add-btn" onclick="addToCart('Paneer Rice (Full)', 230)">Full</button></div></div></div>
       </div>
     </section>
 
@@ -887,15 +891,15 @@
     <section id="noodles" class="menu-section">
       <h2 class="section-title">Noodles (नुडल्स) <span class="sub-label">Half / Full</span></h2>
       <div class="menu-grid">
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Hakka Noodles</h3><p>हक्का नुडल्स</p></div><div class="card-right"><div class="item-price">₹70 / ₹130</div><div class="btn-group"><button class="add-btn" onclick="addToCart('Hakka Noodles (Half)', 70)">Half</button><button class="add-btn" onclick="addToCart('Hakka Noodles (Full)', 130)">Full</button></div></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Garlic Noodles</h3><p>गार्लिक नुडल्स</p></div><div class="card-right"><div class="item-price">₹80 / ₹150</div><div class="btn-group"><button class="add-btn" onclick="addToCart('Garlic Noodles (Half)', 80)">Half</button><button class="add-btn" onclick="addToCart('Garlic Noodles (Full)', 150)">Full</button></div></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Schezwan Noodles</h3><p>शेजवान नुडल्स</p></div><div class="card-right"><div class="item-price">₹80 / ₹150</div><div class="btn-group"><button class="add-btn" onclick="addToCart('Schezwan Noodles (Half)', 80)">Half</button><button class="add-btn" onclick="addToCart('Schezwan Noodles (Full)', 150)">Full</button></div></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Hong Kong Noodles</h3><p>हाँग काँग नुडल्स</p></div><div class="card-right"><div class="item-price">₹90 / ₹150</div><div class="btn-group"><button class="add-btn" onclick="addToCart('Hong Kong Noodles (Half)', 90)">Half</button><button class="add-btn" onclick="addToCart('Hong Kong Noodles (Full)', 150)">Full</button></div></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Singapore Noodles</h3><p>सिंगापूर नुडल्स</p></div><div class="card-right"><div class="item-price">₹90 / ₹170</div><div class="btn-group"><button class="add-btn" onclick="addToCart('Singapore Noodles (Half)', 90)">Half</button><button class="add-btn" onclick="addToCart('Singapore Noodles (Full)', 170)">Full</button></div></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Tripple Noodles</h3><p>ट्रिपल नुडल्स</p></div><div class="card-right"><div class="item-price">₹100 / ₹190</div><div class="btn-group"><button class="add-btn" onclick="addToCart('Tripple Noodles (Half)', 100)">Half</button><button class="add-btn" onclick="addToCart('Tripple Noodles (Full)', 190)">Full</button></div></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Manchurian Noodles</h3><p>मंचुरियन नुडल्स</p></div><div class="card-right"><div class="item-price">₹110 / ₹210</div><div class="btn-group"><button class="add-btn" onclick="addToCart('Manchurian Noodles (Half)', 110)">Half</button><button class="add-btn" onclick="addToCart('Manchurian Noodles (Full)', 210)">Full</button></div></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Mashroom Noodles</h3><p>मशरूम नुडल्स</p></div><div class="card-right"><div class="item-price">₹120 / ₹230</div><div class="btn-group"><button class="add-btn" onclick="addToCart('Mashroom Noodles (Half)', 120)">Half</button><button class="add-btn" onclick="addToCart('Mashroom Noodles (Full)', 230)">Full</button></div></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Paneer Noodles</h3><p>पनीर नुडल्स</p></div><div class="card-right"><div class="item-price">₹120 / ₹230</div><div class="btn-group"><button class="add-btn" onclick="addToCart('Paneer Noodles (Half)', 120)">Half</button><button class="add-btn" onclick="addToCart('Paneer Noodles (Full)', 230)">Full</button></div></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Hakka Noodles" class="item-img"><div class="item-info"><h3>Hakka Noodles</h3><p>हक्का नुडल्स</p></div><div class="card-right"><div class="item-price">₹70 / ₹130</div><div class="btn-group"><button class="add-btn" onclick="addToCart('Hakka Noodles (Half)', 70)">Half</button><button class="add-btn" onclick="addToCart('Hakka Noodles (Full)', 130)">Full</button></div></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Garlic Noodles" class="item-img"><div class="item-info"><h3>Garlic Noodles</h3><p>गार्लिक नुडल्स</p></div><div class="card-right"><div class="item-price">₹80 / ₹150</div><div class="btn-group"><button class="add-btn" onclick="addToCart('Garlic Noodles (Half)', 80)">Half</button><button class="add-btn" onclick="addToCart('Garlic Noodles (Full)', 150)">Full</button></div></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Schezwan Noodles" class="item-img"><div class="item-info"><h3>Schezwan Noodles</h3><p>शेजवान नुडल्स</p></div><div class="card-right"><div class="item-price">₹80 / ₹150</div><div class="btn-group"><button class="add-btn" onclick="addToCart('Schezwan Noodles (Half)', 80)">Half</button><button class="add-btn" onclick="addToCart('Schezwan Noodles (Full)', 150)">Full</button></div></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Hong Kong Noodles" class="item-img"><div class="item-info"><h3>Hong Kong Noodles</h3><p>हाँग काँग नुडल्स</p></div><div class="card-right"><div class="item-price">₹90 / ₹150</div><div class="btn-group"><button class="add-btn" onclick="addToCart('Hong Kong Noodles (Half)', 90)">Half</button><button class="add-btn" onclick="addToCart('Hong Kong Noodles (Full)', 150)">Full</button></div></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Singapore Noodles" class="item-img"><div class="item-info"><h3>Singapore Noodles</h3><p>सिंगापूर नुडल्स</p></div><div class="card-right"><div class="item-price">₹90 / ₹170</div><div class="btn-group"><button class="add-btn" onclick="addToCart('Singapore Noodles (Half)', 90)">Half</button><button class="add-btn" onclick="addToCart('Singapore Noodles (Full)', 170)">Full</button></div></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Triple Noodles" class="item-img"><div class="item-info"><h3>Triple Noodles</h3><p>ट्रिपल नुडल्स</p></div><div class="card-right"><div class="item-price">₹100 / ₹190</div><div class="btn-group"><button class="add-btn" onclick="addToCart('Triple Noodles (Half)', 100)">Half</button><button class="add-btn" onclick="addToCart('Triple Noodles (Full)', 190)">Full</button></div></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Manchurian Noodles" class="item-img"><div class="item-info"><h3>Manchurian Noodles</h3><p>मंचुरियन नुडल्स</p></div><div class="card-right"><div class="item-price">₹110 / ₹210</div><div class="btn-group"><button class="add-btn" onclick="addToCart('Manchurian Noodles (Half)', 110)">Half</button><button class="add-btn" onclick="addToCart('Manchurian Noodles (Full)', 210)">Full</button></div></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Mushroom Noodles" class="item-img"><div class="item-info"><h3>Mushroom Noodles</h3><p>मशरूम नुडल्स</p></div><div class="card-right"><div class="item-price">₹120 / ₹230</div><div class="btn-group"><button class="add-btn" onclick="addToCart('Mushroom Noodles (Half)', 120)">Half</button><button class="add-btn" onclick="addToCart('Mushroom Noodles (Full)', 230)">Full</button></div></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Paneer Noodles" class="item-img"><div class="item-info"><h3>Paneer Noodles</h3><p>पनीर नुडल्स</p></div><div class="card-right"><div class="item-price">₹120 / ₹230</div><div class="btn-group"><button class="add-btn" onclick="addToCart('Paneer Noodles (Half)', 120)">Half</button><button class="add-btn" onclick="addToCart('Paneer Noodles (Full)', 230)">Full</button></div></div></div>
       </div>
     </section>
 
@@ -903,15 +907,15 @@
     <section id="momos" class="menu-section">
       <h2 class="section-title">Momos (मोमोज्)</h2>
       <div class="menu-grid">
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Steam Momos</h3><p>स्टीम मोमोज्</p></div><div class="card-right"><div class="item-price">₹90</div><button class="add-btn" onclick="addToCart('Steam Momos', 90)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Fried Momos</h3><p>फ्राईड मोमोज्</p></div><div class="card-right"><div class="item-price">₹100</div><button class="add-btn" onclick="addToCart('Fried Momos', 100)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Chilli Momos</h3><p>चिली मोमोज्</p></div><div class="card-right"><div class="item-price">₹110</div><button class="add-btn" onclick="addToCart('Chilli Momos', 110)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Cheese Steam Momos</h3><p>चीज स्टीम मोमोज्</p></div><div class="card-right"><div class="item-price">₹120</div><button class="add-btn" onclick="addToCart('Cheese Steam Momos', 120)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Cheese Fry Momos</h3><p>चीज फ्राय मोमोज्</p></div><div class="card-right"><div class="item-price">₹130</div><button class="add-btn" onclick="addToCart('Cheese Fry Momos', 130)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Paneer Steam Momos</h3><p>पनीर स्टीम मोमोज्</p></div><div class="card-right"><div class="item-price">₹140</div><button class="add-btn" onclick="addToCart('Paneer Steam Momos', 140)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Paneer Fry Momos</h3><p>पनीर फ्राय मोमोज्</p></div><div class="card-right"><div class="item-price">₹150</div><button class="add-btn" onclick="addToCart('Paneer Fry Momos', 150)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Corn Cheese Momos</h3><p>कॉर्न चीज मोमोज्</p></div><div class="card-right"><div class="item-price">₹160</div><button class="add-btn" onclick="addToCart('Corn Cheese Momos', 160)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Jhol Momos</h3><p>झोल मोमोज्</p></div><div class="card-right"><div class="item-price">₹180</div><button class="add-btn" onclick="addToCart('Jhol Momos', 180)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Steam Momos" class="item-img"><div class="item-info"><h3>Steam Momos</h3><p>स्टीम मोमोज्</p></div><div class="card-right"><div class="item-price">₹90</div><button class="add-btn" onclick="addToCart('Steam Momos', 90)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Fried Momos" class="item-img"><div class="item-info"><h3>Fried Momos</h3><p>फ्राईड मोमोज्</p></div><div class="card-right"><div class="item-price">₹100</div><button class="add-btn" onclick="addToCart('Fried Momos', 100)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Chilli Momos" class="item-img"><div class="item-info"><h3>Chilli Momos</h3><p>चिली मोमोज्</p></div><div class="card-right"><div class="item-price">₹110</div><button class="add-btn" onclick="addToCart('Chilli Momos', 110)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Cheese Steam Momos" class="item-img"><div class="item-info"><h3>Cheese Steam Momos</h3><p>चीज स्टीम मोमोज्</p></div><div class="card-right"><div class="item-price">₹120</div><button class="add-btn" onclick="addToCart('Cheese Steam Momos', 120)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Cheese Fry Momos" class="item-img"><div class="item-info"><h3>Cheese Fry Momos</h3><p>चीज फ्राय मोमोज्</p></div><div class="card-right"><div class="item-price">₹130</div><button class="add-btn" onclick="addToCart('Cheese Fry Momos', 130)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Paneer Steam Momos" class="item-img"><div class="item-info"><h3>Paneer Steam Momos</h3><p>पनीर स्टीम मोमोज्</p></div><div class="card-right"><div class="item-price">₹140</div><button class="add-btn" onclick="addToCart('Paneer Steam Momos', 140)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Paneer Fry Momos" class="item-img"><div class="item-info"><h3>Paneer Fry Momos</h3><p>पनीर फ्राय मोमोज्</p></div><div class="card-right"><div class="item-price">₹150</div><button class="add-btn" onclick="addToCart('Paneer Fry Momos', 150)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Corn Cheese Momos" class="item-img"><div class="item-info"><h3>Corn Cheese Momos</h3><p>कॉर्न चीज मोमोज्</p></div><div class="card-right"><div class="item-price">₹160</div><button class="add-btn" onclick="addToCart('Corn Cheese Momos', 160)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Jhol Momos" class="item-img"><div class="item-info"><h3>Jhol Momos</h3><p>झोल मोमोज्</p></div><div class="card-right"><div class="item-price">₹180</div><button class="add-btn" onclick="addToCart('Jhol Momos', 180)">Add</button></div></div>
       </div>
     </section>
 
@@ -919,21 +923,21 @@
     <section id="pizza" class="menu-section">
       <h2 class="section-title">Pizza (पिझ्झा)</h2>
       <div class="menu-grid">
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Cheese Pizza</h3><p>चीज पिझ्झा</p></div><div class="card-right"><div class="item-price">₹100</div><button class="add-btn" onclick="addToCart('Cheese Pizza', 100)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Chocolate Pizza</h3><p>चॉकलेट पिझ्झा</p></div><div class="card-right"><div class="item-price">₹100</div><button class="add-btn" onclick="addToCart('Chocolate Pizza', 100)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Sweet Corn Pizza</h3><p>स्वीट कॉर्न पिझ्झा</p></div><div class="card-right"><div class="item-price">₹140</div><button class="add-btn" onclick="addToCart('Sweet Corn Pizza', 140)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Margareta Pizza</h3><p>मागरिटा पिझ्झा</p></div><div class="card-right"><div class="item-price">₹140</div><button class="add-btn" onclick="addToCart('Margareta Pizza', 140)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Paneer pizza</h3><p>पनीर पिझ्झा</p></div><div class="card-right"><div class="item-price">₹150</div><button class="add-btn" onclick="addToCart('Paneer pizza', 150)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Onion Capsicum Pizza</h3><p>ओनियन कॅप्सीकम पिझ्झा</p></div><div class="card-right"><div class="item-price">₹150</div><button class="add-btn" onclick="addToCart('Onion Capsicum Pizza', 150)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Cheese Brust Pizza</h3><p>चीज बर्स्ट पिझ्झा</p></div><div class="card-right"><div class="item-price">₹160</div><button class="add-btn" onclick="addToCart('Cheese Brust Pizza', 160)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Veg Cheese Pizza</h3><p>व्हेज चीज पिझ्झा</p></div><div class="card-right"><div class="item-price">₹170</div><button class="add-btn" onclick="addToCart('Veg Cheese Pizza', 170)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Veg Mashroom Pizza</h3><p>व्हेज मशरुम पिझ्झा</p></div><div class="card-right"><div class="item-price">₹180</div><button class="add-btn" onclick="addToCart('Veg Mashroom Pizza', 180)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Veg Paneer Pizza</h3><p>व्हेज पनीर पिझ्झा</p></div><div class="card-right"><div class="item-price">₹190</div><button class="add-btn" onclick="addToCart('Veg Paneer Pizza', 190)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Veg Baby Corn Pizza</h3><p>व्हेज बेबी कॉर्न पिझ्झा</p></div><div class="card-right"><div class="item-price">₹200</div><button class="add-btn" onclick="addToCart('Veg Baby Corn Pizza', 200)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Veg Mashroom Paneer Pizza</h3><p>व्हेज मशरूम पनीर पिझ्झा</p></div><div class="card-right"><div class="item-price">₹210</div><button class="add-btn" onclick="addToCart('Veg Mashroom Paneer Pizza', 210)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Veg Burst Pizza</h3><p>व्हेज बर्स्ट पिझ्झा</p></div><div class="card-right"><div class="item-price">₹220</div><button class="add-btn" onclick="addToCart('Veg Burst Pizza', 220)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Spl. Pizza</h3><p>स्पे. पिझ्झा</p></div><div class="card-right"><div class="item-price">₹270</div><button class="add-btn" onclick="addToCart('Spl. Pizza', 270)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Custom Pizza</h3><p>कस्टम पिझ्झा</p></div><div class="card-right"><div class="item-price">₹300</div><button class="add-btn" onclick="addToCart('Custom Pizza', 300)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Cheese Pizza" class="item-img"><div class="item-info"><h3>Cheese Pizza</h3><p>चीज पिझ्झा</p></div><div class="card-right"><div class="item-price">₹100</div><button class="add-btn" onclick="addToCart('Cheese Pizza', 100)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Chocolate Pizza" class="item-img"><div class="item-info"><h3>Chocolate Pizza</h3><p>चॉकलेट पिझ्झा</p></div><div class="card-right"><div class="item-price">₹100</div><button class="add-btn" onclick="addToCart('Chocolate Pizza', 100)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Sweet Corn Pizza" class="item-img"><div class="item-info"><h3>Sweet Corn Pizza</h3><p>स्वीट कॉर्न पिझ्झा</p></div><div class="card-right"><div class="item-price">₹140</div><button class="add-btn" onclick="addToCart('Sweet Corn Pizza', 140)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Margherita Pizza" class="item-img"><div class="item-info"><h3>Margherita Pizza</h3><p>मार्गरिटा पिझ्झा</p></div><div class="card-right"><div class="item-price">₹140</div><button class="add-btn" onclick="addToCart('Margherita Pizza', 140)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Paneer Pizza" class="item-img"><div class="item-info"><h3>Paneer Pizza</h3><p>पनीर पिझ्झा</p></div><div class="card-right"><div class="item-price">₹150</div><button class="add-btn" onclick="addToCart('Paneer Pizza', 150)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Onion Capsicum Pizza" class="item-img"><div class="item-info"><h3>Onion Capsicum Pizza</h3><p>ओनियन कॅप्सीकम पिझ्झा</p></div><div class="card-right"><div class="item-price">₹150</div><button class="add-btn" onclick="addToCart('Onion Capsicum Pizza', 150)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Cheese Burst Pizza" class="item-img"><div class="item-info"><h3>Cheese Burst Pizza</h3><p>चीज बर्स्ट पिझ्झा</p></div><div class="card-right"><div class="item-price">₹160</div><button class="add-btn" onclick="addToCart('Cheese Burst Pizza', 160)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Veg Cheese Pizza" class="item-img"><div class="item-info"><h3>Veg Cheese Pizza</h3><p>व्हेज चीज पिझ्झा</p></div><div class="card-right"><div class="item-price">₹170</div><button class="add-btn" onclick="addToCart('Veg Cheese Pizza', 170)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Veg Mushroom Pizza" class="item-img"><div class="item-info"><h3>Veg Mushroom Pizza</h3><p>व्हेज मशरूम पिझ्झा</p></div><div class="card-right"><div class="item-price">₹180</div><button class="add-btn" onclick="addToCart('Veg Mushroom Pizza', 180)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Veg Paneer Pizza" class="item-img"><div class="item-info"><h3>Veg Paneer Pizza</h3><p>व्हेज पनीर पिझ्झा</p></div><div class="card-right"><div class="item-price">₹190</div><button class="add-btn" onclick="addToCart('Veg Paneer Pizza', 190)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Veg Baby Corn Pizza" class="item-img"><div class="item-info"><h3>Veg Baby Corn Pizza</h3><p>व्हेज बेबी कॉर्न पिझ्झा</p></div><div class="card-right"><div class="item-price">₹200</div><button class="add-btn" onclick="addToCart('Veg Baby Corn Pizza', 200)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Veg Mushroom Paneer Pizza" class="item-img"><div class="item-info"><h3>Veg Mushroom Paneer Pizza</h3><p>व्हेज मशरूम पनीर पिझ्झा</p></div><div class="card-right"><div class="item-price">₹210</div><button class="add-btn" onclick="addToCart('Veg Mushroom Paneer Pizza', 210)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Veg Burst Pizza" class="item-img"><div class="item-info"><h3>Veg Burst Pizza</h3><p>व्हेज बर्स्ट पिझ्झा</p></div><div class="card-right"><div class="item-price">₹220</div><button class="add-btn" onclick="addToCart('Veg Burst Pizza', 220)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Spl. Pizza" class="item-img"><div class="item-info"><h3>Spl. Pizza</h3><p>स्पे. पिझ्झा</p></div><div class="card-right"><div class="item-price">₹270</div><button class="add-btn" onclick="addToCart('Spl. Pizza', 270)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Custom Pizza" class="item-img"><div class="item-info"><h3>Custom Pizza</h3><p>कस्टम पिझ्झा</p></div><div class="card-right"><div class="item-price">₹300</div><button class="add-btn" onclick="addToCart('Custom Pizza', 300)">Add</button></div></div>
       </div>
     </section>
 
@@ -941,12 +945,12 @@
     <section id="cold-beverage" class="menu-section">
       <h2 class="section-title">Cold Beverage (कोल्ड बेवरेज)</h2>
       <div class="menu-grid">
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Cold Coffee</h3><p>कोल्ड कॉफी</p></div><div class="card-right"><div class="item-price">₹55</div><button class="add-btn" onclick="addToCart('Cold Coffee', 55)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Thick Cold Coffee</h3><p>थिक कोल्ड कॉफी</p></div><div class="card-right"><div class="item-price">₹75</div><button class="add-btn" onclick="addToCart('Thick Cold Coffee', 75)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Cold Coffee with Icecream</h3><p>कोल्ड कॉफी विथ आईस्क्रिम</p></div><div class="card-right"><div class="item-price">₹85</div><button class="add-btn" onclick="addToCart('Cold Coffee with Icecream', 85)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Cold Coffee with Crush</h3><p>कोल्ड कॉफी विथ क्रश</p></div><div class="card-right"><div class="item-price">₹85</div><button class="add-btn" onclick="addToCart('Cold Coffee with Crush', 85)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Thick Cold Coffee with Icecream</h3><p>थिक कोल्ड कॉफी विथ आईस्क्रिम</p></div><div class="card-right"><div class="item-price">₹95</div><button class="add-btn" onclick="addToCart('Thick Cold Coffee with Icecream', 95)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Thick Cold Coffee with Crush</h3><p>थिक कोल्ड कॉफी विथ क्रश</p></div><div class="card-right"><div class="item-price">₹95</div><button class="add-btn" onclick="addToCart('Thick Cold Coffee with Crush', 95)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Cold Coffee" class="item-img"><div class="item-info"><h3>Cold Coffee</h3><p>कोल्ड कॉफी</p></div><div class="card-right"><div class="item-price">₹55</div><button class="add-btn" onclick="addToCart('Cold Coffee', 55)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Thick Cold Coffee" class="item-img"><div class="item-info"><h3>Thick Cold Coffee</h3><p>थिक कोल्ड कॉफी</p></div><div class="card-right"><div class="item-price">₹75</div><button class="add-btn" onclick="addToCart('Thick Cold Coffee', 75)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Cold Coffee with Icecream" class="item-img"><div class="item-info"><h3>Cold Coffee with Icecream</h3><p>कोल्ड कॉफी विथ आईस्क्रिम</p></div><div class="card-right"><div class="item-price">₹85</div><button class="add-btn" onclick="addToCart('Cold Coffee with Icecream', 85)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Cold Coffee with Crush" class="item-img"><div class="item-info"><h3>Cold Coffee with Crush</h3><p>कोल्ड कॉफी विथ क्रश</p></div><div class="card-right"><div class="item-price">₹85</div><button class="add-btn" onclick="addToCart('Cold Coffee with Crush', 85)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Thick Cold Coffee with Icecream" class="item-img"><div class="item-info"><h3>Thick Cold Coffee with Icecream</h3><p>थिक कोल्ड कॉफी विथ आईस्क्रिम</p></div><div class="card-right"><div class="item-price">₹95</div><button class="add-btn" onclick="addToCart('Thick Cold Coffee with Icecream', 95)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Thick Cold Coffee with Crush" class="item-img"><div class="item-info"><h3>Thick Cold Coffee with Crush</h3><p>थिक कोल्ड कॉफी विथ क्रश</p></div><div class="card-right"><div class="item-price">₹95</div><button class="add-btn" onclick="addToCart('Thick Cold Coffee with Crush', 95)">Add</button></div></div>
       </div>
     </section>
 
@@ -954,10 +958,10 @@
     <section id="mastani" class="menu-section">
       <h2 class="section-title">Mastani (मस्तानी)</h2>
       <div class="menu-grid">
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Strawberry Mastani</h3><p>स्ट्रॉबेरी मस्तानी</p></div><div class="card-right"><div class="item-price">₹120</div><button class="add-btn" onclick="addToCart('Strawberry Mastani', 120)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Mango Mastani</h3><p>मँगो मस्तानी</p></div><div class="card-right"><div class="item-price">₹140</div><button class="add-btn" onclick="addToCart('Mango Mastani', 140)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Dryfruit Mastani</h3><p>ड्रायफ्रूट मस्तानी</p></div><div class="card-right"><div class="item-price">₹160</div><button class="add-btn" onclick="addToCart('Dryfruit Mastani', 160)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Spl. Mastani</h3><p>स्पे. मस्तानी</p></div><div class="card-right"><div class="item-price">₹200</div><button class="add-btn" onclick="addToCart('Spl. Mastani', 200)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Strawberry Mastani" class="item-img"><div class="item-info"><h3>Strawberry Mastani</h3><p>स्ट्रॉबेरी मस्तानी</p></div><div class="card-right"><div class="item-price">₹120</div><button class="add-btn" onclick="addToCart('Strawberry Mastani', 120)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Mango Mastani" class="item-img"><div class="item-info"><h3>Mango Mastani</h3><p>मँगो मस्तानी</p></div><div class="card-right"><div class="item-price">₹140</div><button class="add-btn" onclick="addToCart('Mango Mastani', 140)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Dryfruit Mastani" class="item-img"><div class="item-info"><h3>Dryfruit Mastani</h3><p>ड्रायफ्रूट मस्तानी</p></div><div class="card-right"><div class="item-price">₹160</div><button class="add-btn" onclick="addToCart('Dryfruit Mastani', 160)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Spl. Mastani" class="item-img"><div class="item-info"><h3>Spl. Mastani</h3><p>स्पे. मस्तानी</p></div><div class="card-right"><div class="item-price">₹200</div><button class="add-btn" onclick="addToCart('Spl. Mastani', 200)">Add</button></div></div>
       </div>
     </section>
 
@@ -965,17 +969,17 @@
     <section id="milkshake" class="menu-section">
       <h2 class="section-title">Milkshake (मिल्कशेक)</h2>
       <div class="menu-grid">
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Orange</h3><p>ऑरेंज</p></div><div class="card-right"><div class="item-price">₹50</div><button class="add-btn" onclick="addToCart('Orange Milkshake', 50)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Rose</h3><p>रोज</p></div><div class="card-right"><div class="item-price">₹60</div><button class="add-btn" onclick="addToCart('Rose Milkshake', 60)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Chocolate</h3><p>चॉकलेट</p></div><div class="card-right"><div class="item-price">₹70</div><button class="add-btn" onclick="addToCart('Chocolate Milkshake', 70)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Pineapple</h3><p>पायनॅपल</p></div><div class="card-right"><div class="item-price">₹80</div><button class="add-btn" onclick="addToCart('Pineapple Milkshake', 80)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Butterscotch</h3><p>बटरस्कॉच</p></div><div class="card-right"><div class="item-price">₹80</div><button class="add-btn" onclick="addToCart('Butterscotch Milkshake', 80)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Strawberry</h3><p>स्ट्रॉबेरी</p></div><div class="card-right"><div class="item-price">₹80</div><button class="add-btn" onclick="addToCart('Strawberry Milkshake', 80)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Vanilla</h3><p>व्हॅनिला</p></div><div class="card-right"><div class="item-price">₹90</div><button class="add-btn" onclick="addToCart('Vanilla Milkshake', 90)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Pista</h3><p>पिस्ता</p></div><div class="card-right"><div class="item-price">₹100</div><button class="add-btn" onclick="addToCart('Pista Milkshake', 100)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Oreo</h3><p>ओरिओ</p></div><div class="card-right"><div class="item-price">₹110</div><button class="add-btn" onclick="addToCart('Oreo Milkshake', 110)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Mango</h3><p>मँगो</p></div><div class="card-right"><div class="item-price">₹120</div><button class="add-btn" onclick="addToCart('Mango Milkshake', 120)">Add</button></div></div>
-        <div class="menu-card"><img src="logo.png" class="item-img"><div class="item-info"><h3>Milk Masala</h3><p>मिल्क मसाला</p></div><div class="card-right"><div class="item-price">₹130</div><button class="add-btn" onclick="addToCart('Milk Masala', 130)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Orange Milkshake" class="item-img"><div class="item-info"><h3>Orange</h3><p>ऑरेंज</p></div><div class="card-right"><div class="item-price">₹50</div><button class="add-btn" onclick="addToCart('Orange Milkshake', 50)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Rose Milkshake" class="item-img"><div class="item-info"><h3>Rose</h3><p>रोज</p></div><div class="card-right"><div class="item-price">₹60</div><button class="add-btn" onclick="addToCart('Rose Milkshake', 60)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Chocolate Milkshake" class="item-img"><div class="item-info"><h3>Chocolate</h3><p>चॉकलेट</p></div><div class="card-right"><div class="item-price">₹70</div><button class="add-btn" onclick="addToCart('Chocolate Milkshake', 70)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Pineapple Milkshake" class="item-img"><div class="item-info"><h3>Pineapple</h3><p>पायनॅपल</p></div><div class="card-right"><div class="item-price">₹80</div><button class="add-btn" onclick="addToCart('Pineapple Milkshake', 80)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Butterscotch Milkshake" class="item-img"><div class="item-info"><h3>Butterscotch</h3><p>बटरस्कॉच</p></div><div class="card-right"><div class="item-price">₹80</div><button class="add-btn" onclick="addToCart('Butterscotch Milkshake', 80)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Strawberry Milkshake" class="item-img"><div class="item-info"><h3>Strawberry</h3><p>स्ट्रॉबेरी</p></div><div class="card-right"><div class="item-price">₹80</div><button class="add-btn" onclick="addToCart('Strawberry Milkshake', 80)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Vanilla Milkshake" class="item-img"><div class="item-info"><h3>Vanilla</h3><p>व्हॅनिला</p></div><div class="card-right"><div class="item-price">₹90</div><button class="add-btn" onclick="addToCart('Vanilla Milkshake', 90)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Pista Milkshake" class="item-img"><div class="item-info"><h3>Pista</h3><p>पिस्ता</p></div><div class="card-right"><div class="item-price">₹100</div><button class="add-btn" onclick="addToCart('Pista Milkshake', 100)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Oreo Milkshake" class="item-img"><div class="item-info"><h3>Oreo</h3><p>ओरिओ</p></div><div class="card-right"><div class="item-price">₹110</div><button class="add-btn" onclick="addToCart('Oreo Milkshake', 110)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Mango Milkshake" class="item-img"><div class="item-info"><h3>Mango</h3><p>मँगो</p></div><div class="card-right"><div class="item-price">₹120</div><button class="add-btn" onclick="addToCart('Mango Milkshake', 120)">Add</button></div></div>
+        <div class="menu-card"><img src="logo.png" alt="Milk Masala" class="item-img"><div class="item-info"><h3>Milk Masala</h3><p>मिल्क मसाला</p></div><div class="card-right"><div class="item-price">₹130</div><button class="add-btn" onclick="addToCart('Milk Masala', 130)">Add</button></div></div>
       </div>
     </section>
 
@@ -1017,12 +1021,13 @@
       <div class="creative-box">
         <h3 style="color: var(--maroon); margin-bottom: 4px;">Loved our food & service? ⭐</h3>
         <p style="font-size: 0.85rem; color: var(--text-muted);">Please share your valuable feedback on Google!</p>
-        <a href="https://g.page/r/CfP-sadguru-cafe/review" target="_blank" class="creative-btn google-btn-style">⭐ Rate Us on Google</a>
+        <!-- Google Business Profile मधून खरी Review Link इथे टाका -->
+        <a href="https://g.page/r/CfP-sadguru-cafe/review" target="_blank" rel="noopener noreferrer" class="creative-btn google-btn-style">⭐ Rate Us on Google</a>
       </div>
       <div class="creative-box">
         <h3 style="color: var(--maroon); margin-bottom: 4px;">Visit Our Cafe 📍</h3>
         <p style="font-size: 0.85rem; color: var(--text-muted);">Find Sadguru Cafe easily on Google Maps</p>
-        <a href="https://maps.google.com/?q=17.8374302,76.6211413" target="_blank" class="creative-btn map-btn-style">🗺️ Open in Google Maps</a>
+        <a href="https://maps.google.com/?q=17.8374302,76.6211413" target="_blank" rel="noopener noreferrer" class="creative-btn map-btn-style">🗺️ Open in Google Maps</a>
       </div>
     </div>
 
@@ -1039,7 +1044,7 @@
     </div>
   </div>
 
-  <!-- Single Clean Checkout Modal -->
+  <!-- Checkout Modal -->
   <div class="modal-overlay" id="cart-modal">
     <div class="pro-checkout-box">
       <div class="chk-header">
@@ -1077,7 +1082,7 @@
           <div id="gps-distance-banner" style="display: none; margin-top: 6px; padding: 8px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 700;"></div>
         </div>
 
-        <!-- 3. Smart Customer Info (Single Block) -->
+        <!-- 3. Smart Customer Info -->
         <div class="chk-card">
           <div class="chk-section-label">📍 Customer & Address Details</div>
           <div id="cust-saved-view" class="saved-cust-card">
@@ -1090,7 +1095,7 @@
           <div id="cust-form-box">
             <div class="chk-input-grid">
               <input type="text" id="customer-name" class="chk-input" placeholder="तुमचे नाव *" oninput="autoSaveCustDraft()" />
-              <input type="tel" id="customer-phone" class="chk-input" maxlength="10" placeholder="मोबाईल नंबर *" oninput="autoSaveCustDraft()" />
+              <input type="tel" id="customer-phone" class="chk-input" inputmode="numeric" maxlength="10" placeholder="१० अंकी मोबाईल *" oninput="this.value=this.value.replace(/\D/g,'').slice(0,10); autoSaveCustDraft();" />
             </div>
             <div class="chk-addr-row">
               <input type="text" id="customer-address" class="chk-input" placeholder="घरचा पत्ता किंवा Table No. *" oninput="autoSaveCustDraft()" />
@@ -1134,7 +1139,7 @@
     </div>
   </div>
 
-  <!-- Single Clean Live Order Tracker Modal -->
+  <!-- Live Order Tracker Modal -->
   <div class="modal-overlay" id="zomato-track-modal">
     <div class="pro-checkout-box" style="max-width: 500px;">
       <div class="chk-header">
@@ -1144,8 +1149,8 @@
       <div class="chk-body">
         <div id="zomato-live-map" style="width: 100%; height: 280px; border-radius: 12px; border: 1px solid #ddd;"></div>
         <div class="chk-card" style="text-align: center;">
-<div id="trk-status" style="white-space: pre-line; font-weight: 700; color: var(--maroon); margin-bottom: 8px;">...</div>
-<div style="font-weight: 700; color: var(--maroon); margin-bottom: 4px;">Sadguru Cafe — Omerga</div>
+          <div id="trk-status" style="white-space: pre-line; font-weight: 700; color: var(--maroon); margin-bottom: 8px;">...</div>
+          <div style="font-weight: 700; color: var(--maroon); margin-bottom: 4px;">Sadguru Cafe — Omerga</div>
           <div style="font-size: 0.82rem; color: #555;">ऑर्डर संदर्भात मदतीसाठी खालील नंबरवर कॉल करा:</div>
           <a href="tel:+918421848131" style="display: inline-block; margin-top: 8px; background: #25D366; color: #fff; text-decoration: none; padding: 8px 16px; border-radius: 20px; font-weight: 700; font-size: 0.85rem;">📞 Call +91 84218 48131</a>
         </div>
@@ -1153,123 +1158,42 @@
     </div>
   </div>
 
-  <!-- Single Clean Customer Footer -->
+  <!-- Footer -->
   <footer>
     <h2 style="color: var(--gold); font-size: 1.4rem; letter-spacing: 1px; margin-bottom: 6px;">SADGURU CAFE</h2>
     <p style="font-size: 0.9rem; color: #f7e7b4; margin-bottom: 6px;">📍 Khau Galli, Shivpuri Road, Omerga | 📞 +91 84218 48131 / 8412056933</p>
-    <p class="copyright" onclick="secretOwnerTrigger()" style="user-select: none; cursor: default;">© 2026 Sadguru Cafe. All Rights Reserved.</p>
+    <p class="copyright">© 2026 Sadguru Cafe. All Rights Reserved.</p>
   </footer>
-
-  <!-- Single Clean POS Dashboard Modal -->
-  <div id="cafe-admin-dashboard" style="display: none; position: fixed; inset: 0; background: #101216; color: #fff; z-index: 5000; overflow-y: auto; padding: 18px;">
-    <div style="max-width: 1280px; margin: 0 auto;">
-      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; background: #1a1d24; padding: 15px 20px; border-radius: 12px; border-left: 5px solid var(--gold); margin-bottom: 16px;">
-        <div>
-          <h2 style="color: var(--gold); font-size: 1.35rem; margin-bottom: 3px;">☕ SADGURU CAFE — KITCHEN & OWNER POS DASHBOARD</h2>
-          <div style="font-size: 0.82rem; color: #25D366; font-weight: 600;">● Live Auto-Sync Active</div>
-        </div>
-        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-          <button onclick="stopOrderAlarm()" id="stop-alarm-btn" style="display: none; background: #ff3b30; color: #fff; border: none; padding: 9px 16px; border-radius: 8px; font-weight: 700; font-size: 0.85rem; cursor: pointer;">🔕 Stop Alarm</button>
-          <button onclick="toggleDashPanel('staff-manager-box')" style="background: #2b303c; color: var(--gold); border: 1px solid var(--gold); padding: 8px 14px; border-radius: 8px; font-weight: 700; font-size: 0.82rem; cursor: pointer;">👥 Manage Staff</button>
-          <button onclick="toggleDashPanel('software-sync-box')" style="background: #2b303c; color: #5ac8fa; border: 1px solid #5ac8fa; padding: 8px 14px; border-radius: 8px; font-weight: 700; font-size: 0.82rem; cursor: pointer;">🔗 UPI Setup</button>
-          <button onclick="exportOrdersCSV()" style="background: #2b303c; color: #fff; border: 1px solid #444; padding: 8px 14px; border-radius: 8px; font-weight: 600; font-size: 0.82rem; cursor: pointer;">📊 Excel</button>
-          <button onclick="testOrderAlarm()" style="background: #2b303c; color: #fff; border: 1px solid #444; padding: 8px 12px; border-radius: 8px; font-weight: 600; font-size: 0.82rem; cursor: pointer;">🔔 Sound</button>
-          <button onclick="clearAllCompletedOrders()" style="background: #2b303c; color: #ff8a8a; border: 1px solid #522; padding: 8px 12px; border-radius: 8px; font-weight: 600; font-size: 0.82rem; cursor: pointer;">🗑️ Clear Done</button>
-          <button onclick="closeAdminDashboard()" style="background: #ff3b30; color: #fff; border: none; padding: 8px 12px; border-radius: 8px; font-weight: 700; font-size: 0.82rem; cursor: pointer;">✖ Exit</button>
-        </div>
-      </div>
-
-      <div id="staff-manager-box" style="display: none; background: #1a1d24; border: 1px solid var(--gold); border-radius: 12px; padding: 16px; margin-bottom: 18px;">
-        <h3 style="color: var(--gold); font-size: 1.05rem; margin-bottom: 10px;">👥 Add / Manage Delivery Staff</h3>
-        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px;">
-          <input type="text" id="new-staff-name" placeholder="स्टाफचे नाव" style="padding: 9px 12px; border-radius: 6px; border: 1px solid #444; background: #101216; color: #fff; flex: 1; min-width: 180px;" />
-          <input type="tel" id="new-staff-phone" maxlength="10" placeholder="मोबाईल नंबर" style="padding: 9px 12px; border-radius: 6px; border: 1px solid #444; background: #101216; color: #fff; flex: 1; min-width: 180px;" />
-          <button onclick="addStaffMemberFromDash()" style="background: #25D366; color: #111; border: none; padding: 9px 18px; border-radius: 6px; font-weight: 700; cursor: pointer;">➕ Add Staff</button>
-        </div>
-        <div id="staff-list-chips" style="display: flex; gap: 10px; flex-wrap: wrap;"></div>
-      </div>
-
-      <div id="software-sync-box" style="display: none; background: #1a1d24; border: 1px solid #5ac8fa; border-radius: 12px; padding: 16px; margin-bottom: 18px;">
-        <h3 style="color: #5ac8fa; font-size: 1.05rem; margin-bottom: 10px;">🏦 Cafe UPI ID & Printer Setup</h3>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 12px;">
-          <div>
-            <label style="font-size: 0.8rem; color: #ccc;">📱 Cafe UPI ID:</label>
-            <input type="text" id="cafe-upi-input" placeholder="8421848131@ybl" style="width: 100%; padding: 9px 12px; margin-top: 4px; border-radius: 6px; border: 1px solid #444; background: #101216; color: #fff;" />
-          </div>
-          <div>
-            <label style="font-size: 0.8rem; color: #ccc;">🔗 Local POS Webhook URL:</label>
-            <input type="text" id="pos-webhook-url" placeholder="http://localhost:8080/api/orders" style="width: 100%; padding: 9px 12px; margin-top: 4px; border-radius: 6px; border: 1px solid #444; background: #101216; color: #fff;" />
-          </div>
-        </div>
-        <div style="display: flex; gap: 14px; flex-wrap: wrap; align-items: center;">
-          <label style="display: flex; align-items: center; gap: 6px; font-size: 0.85rem; cursor: pointer;">
-            <input type="checkbox" id="auto-print-kot" onchange="saveSoftwareConfig(false)" /> 🖨️ ऑटोमॅटिक Thermal KOT प्रिंट
-          </label>
-          <button onclick="saveSoftwareConfig(true)" style="background: #5ac8fa; color: #111; border: none; padding: 9px 18px; border-radius: 6px; font-weight: 700; cursor: pointer;">💾 Save Settings</button>
-        </div>
-      </div>
-
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 20px;">
-        <div style="background: #1a1d24; padding: 14px 16px; border-radius: 10px; border-top: 3px solid #ff9f0a;">
-          <div style="font-size: 0.8rem; color: #aaa;">🔔 Pending Orders</div>
-          <div id="dash-pending-count" style="font-size: 1.7rem; font-weight: 700; color: #ff9f0a; margin-top: 2px;">0</div>
-        </div>
-        <div style="background: #1a1d24; padding: 14px 16px; border-radius: 10px; border-top: 3px solid #0a84ff;">
-          <div style="font-size: 0.8rem; color: #aaa;">🛵 Out for Delivery</div>
-          <div id="dash-delivery-count" style="font-size: 1.7rem; font-weight: 700; color: #0a84ff; margin-top: 2px;">0</div>
-        </div>
-        <div style="background: #1a1d24; padding: 14px 16px; border-radius: 10px; border-top: 3px solid #25D366;">
-          <div style="font-size: 0.8rem; color: #aaa;">📦 Total Orders</div>
-          <div id="dash-total-count" style="font-size: 1.7rem; font-weight: 700; color: #25D366; margin-top: 2px;">0</div>
-        </div>
-        <div style="background: #1a1d24; padding: 14px 16px; border-radius: 10px; border-top: 3px solid var(--gold);">
-          <div style="font-size: 0.8rem; color: #aaa;">💰 Total Sales</div>
-          <div id="dash-total-sales" style="font-size: 1.7rem; font-weight: 700; color: var(--gold); margin-top: 2px;">₹0</div>
-        </div>
-      </div>
-
-      <div id="dashboard-orders-list" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px;"></div>
-    </div>
-  </div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <script>
     const CAFE_COORDS = [17.8374302, 76.6211413];
-const FIREBASE_CONFIG = {
-  apiKey: "AIzaSyAxjLKZmhLS1b7Wr5FD3MdSbqJESafTKWQ",
-  authDomain: "sadguru-cafe.firebaseapp.com",
-  databaseURL: "https://sadguru-cafe-default-rtdb.firebaseio.com",
-  projectId: "sadguru-cafe",
-  appId: "1:11148313830:web:6e29474fb0d81567012727"
-};
-let db = null, trackRef = null;
-try { firebase.initializeApp(FIREBASE_CONFIG); db = firebase.database(); } catch (e) { console.error(e); }
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyAxjLKZmhLS1b7Wr5FD3MdSbqJESafTKWQ",
+      authDomain: "sadguru-cafe.firebaseapp.com",
+      databaseURL: "https://sadguru-cafe-default-rtdb.firebaseio.com",
+      projectId: "sadguru-cafe",
+      appId: "1:11148313830:web:6e29474fb0d81567012727"
+    };
+    let db = null, trackRef = null, lastTrackedOrder = null;
+    try {
+      firebase.initializeApp(FIREBASE_CONFIG);
+      db = firebase.database();
+    } catch (e) { console.error(e); }
 
-const STAT = {
-  Pending:   ['✅ ऑर्डर कॅफेला मिळाली', 'कॅफे कन्फर्म करत आहे...'],
-  Accepted:  ['👨‍🍳 ऑर्डर कन्फर्म झाली', 'तुमचे जेवण तयार होत आहे (20–25 मिनिटे)'],
-  Ready:     ['🍽️ ऑर्डर तयार आहे', 'लवकरच पाठवत आहोत'],
-  Out:       ['🛵 ऑर्डर निघाली आहे', 'डिलिव्हरी पार्टनर तुमच्याकडे येत आहे'],
-  Delivered: ['🎉 ऑर्डर पोहोचली', 'धन्यवाद! पुन्हा भेट द्या 🙏'],
-  Cancelled: ['❌ ऑर्डर रद्द झाली', 'कृपया कॅफेला फोन करा']
-};
-function trackOrder(id) {
-  openZomatoTracker();
-  const box = document.getElementById('trk-status');
-  if (!id || !db) { if (box) box.innerText = 'अजून ऑर्डर दिलेली नाही.'; return; }
-  if (trackRef) trackRef.off();
-  trackRef = db.ref('orders/' + id);
-  trackRef.on('value', snap => {
-    const o = snap.val(); if (!o) return;
-    const t = STAT[o.status] || STAT.Pending;
-    box.innerText = t[0] + '\n' + t[1] + (o.status === 'Out' && o.riderName ? '\n🛵 ' + o.riderName + ' • ' + o.riderPhone : '');
-  });
-}
+    const STAT = {
+      Pending:   ['✅ ऑर्डर कॅफेला मिळाली', 'कॅफे कन्फर्म करत आहे...'],
+      Accepted:  ['👨‍🍳 ऑर्डर कन्फर्म झाली', 'तुमचे जेवण तयार होत आहे (20–25 मिनिटे)'],
+      Ready:     ['🍽️ ऑर्डर तयार आहे', 'लवकरच पाठवत आहोत'],
+      Out:       ['🛵 ऑर्डर निघाली आहे', 'डिलिव्हरी पार्टनर तुमच्याकडे येत आहे'],
+      Delivered: ['🎉 ऑर्डर पोहोचली', 'धन्यवाद! पुन्हा भेट द्या 🙏'],
+      Cancelled: ['❌ ऑर्डर रद्द झाली', 'कृपया कॅफेला फोन करा']
+    };
+
     const MAX_DELIVERY_KM = 10.0;
-    const LIVE_CHANNEL = "sadguru_cafe_omerga_live_track_918421848131";
-    const ORDER_CHANNEL = "sadguru_cafe_omerga_orders_pos_918421848131";
+    const NTFY_TOPIC = "sadguru-cafe-9b1c483c6a38";
 
     let cart = [];
     let cafeUpiId = localStorage.getItem('sc_cafe_upi_id') || "8421848131@ybl";
@@ -1279,22 +1203,17 @@ function trackOrder(id) {
     let detectedDistanceKm = null;
     let isOutOf10KmRange = false;
 
-    let ztMap = null;
+    let ztMap = null, custMarker = null, riderMarker = null;
     let customerCoords = null;
-    let cafeOrders = JSON.parse(localStorage.getItem('sc_pos_orders') || '[]');
-    let staffMembers = [
-      { name: "Mahesh", phone: "8421848131" },
-      { name: "Staff 2", phone: "8412056933" }
-    ];
-    let alarmInterval = null, audioCtx = null, orderEventSource = null;
-    let secretClickCount = 0, secretClickTimer = null;
+
+    function isValidIndianPhone(phone) {
+      return /^\d{10}$/.test(phone);
+    }
 
     // 1. Category Bar Scroll
     function scrollCategory(amount) {
       const nav = document.getElementById('cat-nav');
-      if (nav) {
-        nav.scrollBy({ left: amount, behavior: 'smooth' });
-      }
+      if (nav) nav.scrollBy({ left: amount, behavior: 'smooth' });
     }
 
     // 2. Top Search & Location Dropdown
@@ -1376,9 +1295,7 @@ function trackOrder(id) {
     function changeItemQty(index, delta) {
       if (!cart[index]) return;
       cart[index].qty += delta;
-      if (cart[index].qty <= 0) {
-        cart.splice(index, 1);
-      }
+      if (cart[index].qty <= 0) cart.splice(index, 1);
       updateCartUI();
       renderModalItems();
     }
@@ -1389,7 +1306,7 @@ function trackOrder(id) {
       renderModalItems();
     }
 
-   function updateCartUI() {
+    function updateCartUI() {
       let totalItems = 0, totalPrice = 0;
       cart.forEach(item => {
         totalItems += item.qty;
@@ -1539,11 +1456,11 @@ function trackOrder(id) {
       const dineBtn = document.getElementById('type-dine-btn');
 
       if (mode === 'DELIVERY') {
-        if (delBtn) { delBtn.style.background = 'var(--maroon)'; delBtn.style.color = '#fff'; }
+        if (delBtn) { delBtn.style.background = 'var(--maroon)'; delBtn.style.color = '#fff'; delBtn.style.border = 'none'; }
         if (dineBtn) { dineBtn.style.background = '#fafafa'; dineBtn.style.color = '#444'; dineBtn.style.border = '1.5px solid #ddd'; }
         deliveryChargeAmount = (detectedDistanceKm && detectedDistanceKm > 5.0) ? 100 : 30;
       } else {
-        if (dineBtn) { dineBtn.style.background = 'var(--maroon)'; dineBtn.style.color = '#fff'; }
+        if (dineBtn) { dineBtn.style.background = 'var(--maroon)'; dineBtn.style.color = '#fff'; dineBtn.style.border = 'none'; }
         if (delBtn) { delBtn.style.background = '#fafafa'; delBtn.style.color = '#444'; delBtn.style.border = '1.5px solid #ddd'; }
         deliveryChargeAmount = 0;
       }
@@ -1558,7 +1475,6 @@ function trackOrder(id) {
       detectedDistanceKm = dist;
 
       const banner = document.getElementById('gps-distance-banner');
-      const placeBtn = document.getElementById('place-order-btn');
       if (!banner) return;
       banner.style.display = 'block';
 
@@ -1568,10 +1484,6 @@ function trackOrder(id) {
         banner.style.border = '1.5px solid #ff3b30';
         banner.style.color = '#d00';
         banner.innerText = `❌ अंतर ${dist.toFixed(1)} km आहे. आम्ही फक्त 10 km च्या आतच डिलिव्हरी देतो.`;
-        if (currentOrderMode !== 'DINEIN' && placeBtn) {
-          placeBtn.disabled = true;
-          placeBtn.innerText = "❌ 10 KM च्या बाहेर डिलिव्हरी नाही";
-        }
       } else {
         isOutOf10KmRange = false;
         if (dist <= 5.0) {
@@ -1587,8 +1499,8 @@ function trackOrder(id) {
           banner.style.color = '#8a5300';
           banner.innerText = `✅ अंतर: ${dist.toFixed(1)} km (5+ km — Delivery: ₹100)`;
         }
-        recalculateCheckoutTotals();
       }
+      recalculateCheckoutTotals();
     }
 
     function recalculateCheckoutTotals() {
@@ -1646,9 +1558,7 @@ function trackOrder(id) {
         }
       }
 
-      if (selectedPaymentMode === 'ONLINE') {
-        refreshUpiPaymentDetails();
-      }
+      if (selectedPaymentMode === 'ONLINE') refreshUpiPaymentDetails();
     }
 
     function detectUserGPSInModal() {
@@ -1687,8 +1597,8 @@ function trackOrder(id) {
       const name = document.getElementById('customer-name').value.trim();
       const phone = document.getElementById('customer-phone').value.trim();
       const address = document.getElementById('customer-address').value.trim();
-      if (!name || phone.length < 10 || !address) {
-        alert("कृपया तुमचे नाव, १० अंकी मोबाईल नंबर आणि पत्ता पूर्ण भरा!");
+      if (!name || !isValidIndianPhone(phone) || !address) {
+        alert("कृपया तुमचे नाव, योग्य १० अंकी मोबाईल नंबर आणि पत्ता पूर्ण भरा!");
         return;
       }
       localStorage.setItem('sc_cust_profile', JSON.stringify({ name, phone, address }));
@@ -1713,10 +1623,10 @@ function trackOrder(id) {
       try {
         const p = JSON.parse(savedProf);
         if (p.name) document.getElementById('customer-name').value = p.name;
-        if (p.phone) document.getElementById('customer-phone').value = p.phone;
+        if (p.phone) document.getElementById('customer-phone').value = String(p.phone).replace(/\D/g, '').slice(0, 10);
         if (p.address) document.getElementById('customer-address').value = p.address;
 
-        if (p.name && p.phone && p.address) {
+        if (p.name && isValidIndianPhone(String(p.phone || '')) && p.address) {
           document.getElementById('saved-cust-name-phone').innerText = `👤 ${p.name} • 📞 ${p.phone}`;
           document.getElementById('saved-cust-addr').innerText = `📍 ${p.address}`;
           showCustomerEditForm(false);
@@ -1765,19 +1675,19 @@ function trackOrder(id) {
     }
 
     // 7. Place Direct Order
-    const NTFY_TOPIC = "sadguru-cafe-9b1c483c6a38";
-function notifyOwner(id, total, mode) {
-  fetch('https://ntfy.sh/' + NTFY_TOPIC, {
-    method: 'POST',
-    headers: {
-      'Title': 'New Order ' + id,
-      'Priority': '5',
-      'Tags': 'bell,fork_and_knife',
-      'Click': location.href.replace(/[^/]*$/, '') + 'admin.html'
-    },
-    body: 'Rs ' + total + ' - ' + (mode === 'DELIVERY' ? 'Delivery' : 'Dine-In') + '. Open dashboard to accept.'
-  }).catch(() => {});
-}
+    function notifyOwner(id, total, mode) {
+      fetch('https://ntfy.sh/' + NTFY_TOPIC, {
+        method: 'POST',
+        headers: {
+          'Title': 'New Order ' + id,
+          'Priority': '5',
+          'Tags': 'bell,fork_and_knife',
+          'Click': location.href.replace(/[^/]*$/, '') + 'admin.html'
+        },
+        body: 'Rs ' + total + ' - ' + (mode === 'DELIVERY' ? 'Delivery' : 'Dine-In') + '. Open dashboard to accept.'
+      }).catch(() => {});
+    }
+
     function placeDirectWebsiteOrder() {
       if (cart.length === 0) { alert('कृपया आधी मेनूमधील पदार्थ निवडा!'); return; }
 
@@ -1800,9 +1710,9 @@ function notifyOwner(id, total, mode) {
       const address = document.getElementById('customer-address').value.trim();
       const utr = document.getElementById('customer-utr') ? document.getElementById('customer-utr').value.trim() : '';
 
-      if (!name || phone.length < 10 || !address) {
+      if (!name || !isValidIndianPhone(phone) || !address) {
         showCustomerEditForm(true);
-        alert('कृपया तुमचे नाव, १० अंकी मोबाईल नंबर आणि पत्ता पूर्ण भरा!');
+        alert('कृपया तुमचे नाव, योग्य १० अंकी मोबाईल नंबर आणि पत्ता पूर्ण भरा!');
         return;
       }
 
@@ -1848,13 +1758,14 @@ function notifyOwner(id, total, mode) {
         return;
       }
       db.ref('orders/' + orderId).set(orderPayload)
-      .then(() => {        notifyOwner(orderId, grandTotal, currentOrderMode);
+      .then(() => {
+        notifyOwner(orderId, grandTotal, currentOrderMode);
         localStorage.setItem('sc_last_order_id', orderId);
         cart = [];
         updateCartUI();
         toggleCartModal(false);
         if (btn) { btn.disabled = false; btn.innerText = "✅ Confirm & Place Order"; }
-             trackOrder(orderId);
+        trackOrder(orderId);
       })
       .catch(() => {
         if (btn) { btn.disabled = false; btn.innerText = "✅ Confirm & Place Order"; }
@@ -1863,6 +1774,31 @@ function notifyOwner(id, total, mode) {
     }
 
     // 8. Live Tracker Map Modal
+    function trackOrder(id) {
+      lastTrackedOrder = null;
+      openZomatoTracker();
+      const box = document.getElementById('trk-status');
+      if (!id || !db) {
+        if (box) box.innerText = 'अजून ऑर्डर दिलेली नाही.';
+        return;
+      }
+      if (trackRef) trackRef.off();
+      trackRef = db.ref('orders/' + id);
+      trackRef.on('value', snap => {
+        const o = snap.val();
+        if (!o) {
+          if (box) box.innerText = 'ऑर्डर माहिती सापडली नाही.';
+          return;
+        }
+        lastTrackedOrder = o;
+        const t = STAT[o.status] || STAT.Pending;
+        if (box) {
+          box.innerText = t[0] + '\n' + t[1] + (o.status === 'Out' && o.riderName ? '\n🛵 ' + o.riderName + ' • ' + o.riderPhone : '');
+        }
+        updateTrackerMarkers(o);
+      });
+    }
+
     function openZomatoTracker() {
       const modal = document.getElementById('zomato-track-modal');
       if (modal) modal.style.display = 'flex';
@@ -1876,249 +1812,59 @@ function notifyOwner(id, total, mode) {
         } else if (ztMap) {
           ztMap.invalidateSize();
         }
+        updateTrackerMarkers(lastTrackedOrder || { custCoords: customerCoords });
       }, 200);
+    }
+
+    function updateTrackerMarkers(order) {
+      if (!ztMap || typeof L === 'undefined' || !order) return;
+      const bounds = [CAFE_COORDS];
+
+      if (Array.isArray(order.custCoords) && order.custCoords.length === 2) {
+        const cPos = [Number(order.custCoords[0]), Number(order.custCoords[1])];
+        if (!isNaN(cPos[0]) && !isNaN(cPos[1])) {
+          if (!custMarker) {
+            custMarker = L.marker(cPos).addTo(ztMap).bindPopup('🏠 तुमचे लोकेशन');
+          } else {
+            custMarker.setLatLng(cPos);
+          }
+          bounds.push(cPos);
+        }
+      }
+
+      let rPos = null;
+      if (Array.isArray(order.riderCoords) && order.riderCoords.length === 2) {
+        rPos = [Number(order.riderCoords[0]), Number(order.riderCoords[1])];
+      } else if (order.riderLat != null && order.riderLng != null) {
+        rPos = [Number(order.riderLat), Number(order.riderLng)];
+      }
+      if (rPos && !isNaN(rPos[0]) && !isNaN(rPos[1])) {
+        if (!riderMarker) {
+          riderMarker = L.marker(rPos).addTo(ztMap).bindPopup('🛵 Delivery Partner');
+        } else {
+          riderMarker.setLatLng(rPos);
+        }
+        bounds.push(rPos);
+      } else if (riderMarker) {
+        ztMap.removeLayer(riderMarker);
+        riderMarker = null;
+      }
+
+      if (bounds.length > 1) {
+        ztMap.fitBounds(bounds, { padding: [36, 36], maxZoom: 16 });
+      }
     }
 
     function closeZomatoTracker() {
       const modal = document.getElementById('zomato-track-modal');
       if (modal) modal.style.display = 'none';
-    }
-
-    // 9. Owner POS Dashboard & Live Sync
-   function secretOwnerTrigger() { return; }
-function oldSecretOwnerTrigger() {
-      secretClickCount++;
-      if (secretClickTimer) clearTimeout(secretClickTimer);
-      secretClickTimer = setTimeout(() => { secretClickCount = 0; }, 1200);
-
-      if (secretClickCount >= 3) {
-        secretClickCount = 0;
-        const pin = prompt("🔒 Owner PIN टाका (PIN: 1234):");
-        if (pin === "1234") {
-          localStorage.setItem('sc_admin_unlocked', 'true');
-          openAdminDashboard();
-        }
+      if (trackRef) {
+        trackRef.off();
+        trackRef = null;
       }
     }
 
-    function openAdminDashboard() {
-      const isSavedAdmin = localStorage.getItem('sc_admin_unlocked');
-      if (!isSavedAdmin) {
-        const pin = prompt("🔒 Dashboard PIN टाका (PIN: 1234):");
-        if (pin !== "1234") { alert("चुकीचा PIN!"); return; }
-        localStorage.setItem('sc_admin_unlocked', 'true');
-      }
-      document.title = "☕ Sadguru Cafe — POS Dashboard";
-      const dashEl = document.getElementById('cafe-admin-dashboard');
-      if (dashEl) dashEl.style.display = 'block';
-      loadStaffList();
-      loadSoftwareConfig();
-      renderDashboardOrders();
-      connectOrderStream();
-    }
-
-    function closeAdminDashboard() {
-      const dashEl = document.getElementById('cafe-admin-dashboard');
-      if (dashEl) dashEl.style.display = 'none';
-      document.title = "Sadguru Cafe - Online Menu & Delivery";
-    }
-
-    function toggleDashPanel(panelId) {
-      const el = document.getElementById(panelId);
-      if (el) el.style.display = (el.style.display === 'none') ? 'block' : 'none';
-    }
-
-    function loadStaffList() {
-      const saved = localStorage.getItem('sc_staff_list');
-      if (saved) { try { staffMembers = JSON.parse(saved); } catch (e) {} }
-      renderStaffChips();
-    }
-
-    function addStaffMemberFromDash() {
-      const name = document.getElementById('new-staff-name').value.trim();
-      const phone = document.getElementById('new-staff-phone').value.trim();
-      if (!name || !phone) { alert("नाव आणि नंबर टाका!"); return; }
-      staffMembers.push({ name, phone });
-      localStorage.setItem('sc_staff_list', JSON.stringify(staffMembers));
-      document.getElementById('new-staff-name').value = '';
-      document.getElementById('new-staff-phone').value = '';
-      renderStaffChips();
-      renderDashboardOrders();
-    }
-
-    function removeStaffMember(index) {
-      staffMembers.splice(index, 1);
-      localStorage.setItem('sc_staff_list', JSON.stringify(staffMembers));
-      renderStaffChips();
-      renderDashboardOrders();
-    }
-
-    function renderStaffChips() {
-      const box = document.getElementById('staff-list-chips');
-      if (!box) return;
-      box.innerHTML = staffMembers.map((s, idx) => `
-        <div style="background: #2b303c; border: 1px solid #444; padding: 6px 12px; border-radius: 20px; font-size: 0.82rem; display: flex; align-items: center; gap: 8px;">
-          <span>🛵 <b>${s.name}</b> (${s.phone})</span>
-          <button onclick="removeStaffMember(${idx})" style="background: none; border: none; color: #ff6b6b; font-weight: 700; cursor: pointer;">✖</button>
-        </div>
-      `).join('');
-    }
-
-    function loadSoftwareConfig() {
-      const url = localStorage.getItem('sc_pos_webhook') || '';
-      const autoKot = localStorage.getItem('sc_auto_kot') === 'true';
-      const savedUpi = localStorage.getItem('sc_cafe_upi_id') || '8421848131@ybl';
-      cafeUpiId = savedUpi;
-
-      const urlInput = document.getElementById('pos-webhook-url');
-      const kotInput = document.getElementById('auto-print-kot');
-      const upiInput = document.getElementById('cafe-upi-input');
-      if (urlInput) urlInput.value = url;
-      if (kotInput) kotInput.checked = autoKot;
-      if (upiInput) upiInput.value = savedUpi;
-    }
-
-    function saveSoftwareConfig(showAlert) {
-      const url = document.getElementById('pos-webhook-url').value.trim();
-      const autoKot = document.getElementById('auto-print-kot').checked;
-      const upiVal = document.getElementById('cafe-upi-input').value.trim() || '8421848131@ybl';
-
-      cafeUpiId = upiVal;
-      localStorage.setItem('sc_pos_webhook', url);
-      localStorage.setItem('sc_auto_kot', autoKot ? 'true' : 'false');
-      localStorage.setItem('sc_cafe_upi_id', upiVal);
-
-      if (showAlert) alert("✅ सेटिंग्ज सेव्ह झाल्या आहेत!");
-    }
-
-    function playSingleChime() {
-      try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        [880, 1174.66, 1318.51, 1760].forEach((freq, idx) => {
-          const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(freq, audioCtx.currentTime + idx * 0.14);
-          gain.gain.setValueAtTime(0.35, audioCtx.currentTime + idx * 0.14);
-          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + idx * 0.14 + 0.45);
-          osc.connect(gain); gain.connect(audioCtx.destination);
-          osc.start(audioCtx.currentTime + idx * 0.14);
-          osc.stop(audioCtx.currentTime + idx * 0.14 + 0.45);
-        });
-      } catch (e) {}
-    }
-
-    function startOrderAlarm() {
-      playSingleChime();
-      const btn = document.getElementById('stop-alarm-btn');
-      if (btn) btn.style.display = 'inline-block';
-      if (alarmInterval) clearInterval(alarmInterval);
-      alarmInterval = setInterval(playSingleChime, 2200);
-    }
-
-    function stopOrderAlarm() {
-      if (alarmInterval) { clearInterval(alarmInterval); alarmInterval = null; }
-      const btn = document.getElementById('stop-alarm-btn');
-      if (btn) btn.style.display = 'none';
-    }
-
-    function testOrderAlarm() { playSingleChime(); }
-
-    function connectOrderStream() {
-      if (orderEventSource) return;
-      orderEventSource = new EventSource(`https://ntfy.sh/${ORDER_CHANNEL}/sse`);
-      orderEventSource.onmessage = function(event) {
-        try {
-          const wrapper = JSON.parse(event.data);
-          if (!wrapper.message) return;
-          const payload = JSON.parse(wrapper.message);
-          if (payload && payload.type === "NEW_ORDER") {
-            if (!cafeOrders.some(o => o.orderId === payload.orderId)) {
-              cafeOrders.unshift(payload);
-              localStorage.setItem('sc_pos_orders', JSON.stringify(cafeOrders));
-              renderDashboardOrders();
-              startOrderAlarm();
-            }
-          }
-        } catch (e) {}
-      };
-    }
-
-    function updateOrderStatus(orderId, newStatus) {
-      const ord = cafeOrders.find(o => o.orderId === orderId);
-      if (ord) {
-        ord.status = newStatus;
-        localStorage.setItem('sc_pos_orders', JSON.stringify(cafeOrders));
-        stopOrderAlarm();
-        renderDashboardOrders();
-      }
-    }
-
-    function renderDashboardOrders() {
-      const listEl = document.getElementById('dashboard-orders-list');
-      if (!listEl) return;
-
-      let pending = 0, outDel = 0, totalSales = 0;
-      cafeOrders.forEach(o => {
-        if (o.status === 'Pending') pending++;
-        if (o.status === 'Out for Delivery') outDel++;
-        totalSales += Number(o.grandTotal || 0);
-      });
-
-      document.getElementById('dash-pending-count').innerText = pending;
-      document.getElementById('dash-delivery-count').innerText = outDel;
-      document.getElementById('dash-total-count').innerText = cafeOrders.length;
-      document.getElementById('dash-total-sales').innerText = `₹${totalSales}`;
-
-      if (cafeOrders.length === 0) {
-        listEl.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 40px; color: #888;">अजून कोणतीही ऑर्डर आलेली नाही.</div>';
-        return;
-      }
-
-      listEl.innerHTML = cafeOrders.map(o => `
-        <div style="background: #1a1d24; border-radius: 12px; padding: 15px; border: 1px solid #2e3440;">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-            <strong style="color: var(--gold); font-size: 1.05rem;">#${o.orderId} (${o.orderMode || 'DELIVERY'})</strong>
-            <span style="background: #2b303c; padding: 3px 10px; border-radius: 12px; font-size: 0.78rem;">${o.status} • ${o.time || ''}</span>
-          </div>
-          <div style="font-size: 0.88rem; margin-bottom: 8px; color: #ddd;">
-            👤 <b>${o.customerName}</b> • 📞 <a href="tel:${o.customerPhone}" style="color: #5ac8fa;">${o.customerPhone}</a><br>
-            📍 ${o.address}
-          </div>
-          <div style="background: #101216; padding: 8px 10px; border-radius: 8px; font-size: 0.84rem; margin-bottom: 10px;">
-            ${(o.items || []).map(i => `<div>• ${i.name} x ${i.qty} — ₹${i.total || (i.price * i.qty)}</div>`).join('')}
-            <div style="border-top: 1px dashed #333; margin-top: 6px; padding-top: 6px; font-weight: 700; color: #25D366;">
-              Total: ₹${o.grandTotal} (${o.paymentMode}${o.utr ? ' - UTR: ' + o.utr : ''})
-            </div>
-          </div>
-          <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-            <button onclick="updateOrderStatus('${o.orderId}', 'Preparing')" style="background: #ff9f0a; color: #111; border: none; padding: 6px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">🍳 Preparing</button>
-            <button onclick="updateOrderStatus('${o.orderId}', 'Out for Delivery')" style="background: #0a84ff; color: #fff; border: none; padding: 6px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">🛵 Out for Delivery</button>
-            <button onclick="updateOrderStatus('${o.orderId}', 'Completed')" style="background: #25D366; color: #111; border: none; padding: 6px 10px; border-radius: 6px; font-weight: 700; font-size: 0.78rem; cursor: pointer;">✅ Completed</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function clearAllCompletedOrders() {
-      cafeOrders = cafeOrders.filter(o => o.status !== 'Completed');
-      localStorage.setItem('sc_pos_orders', JSON.stringify(cafeOrders));
-      renderDashboardOrders();
-    }
-
-    function exportOrdersCSV() {
-      if (cafeOrders.length === 0) { alert("कोणतीही ऑर्डर नाही!"); return; }
-      let csv = "OrderID,Time,Customer,Phone,Mode,Total,Payment,Status\n";
-      cafeOrders.forEach(o => {
-        csv += `${o.orderId},${o.time},"${o.customerName}",${o.customerPhone},${o.orderMode},${o.grandTotal},${o.paymentMode},${o.status}\n`;
-      });
-      const blob = new Blob([csv], { type: 'text/csv' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `Sadguru_Cafe_Orders.csv`;
-      a.click();
-    }
-
+    // 9. Init GPS & PWA Service Worker
     window.addEventListener("load", function() {
       const savedCust = localStorage.getItem('sc_cust_coords');
       if (savedCust) {
@@ -2129,9 +1875,8 @@ function oldSecretOwnerTrigger() {
           }
         } catch (e) {}
       }
-
-if (false) {
-        openAdminDashboard();
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
       }
     });
   </script>
